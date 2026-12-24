@@ -568,69 +568,20 @@
 
                 <div class="payment-section">
                     <div class="form-label payment-heading">
-                        <span class="label-icon">💳</span> التسبيق / الدفع الإلكتروني
+                        <span class="label-icon">💬</span> التسبيق
                         <span class="required">*</span>
                     </div>
                     <div class="payment-choice-grid">
                         <label class="payment-choice">
-                            <input type="radio" name="paymentMethod" value="التسبيق عند التواصل" checked>
+                            <input type="radio" name="paymentMethod" value="التسبيق عند التواصل عبر الواتساب" checked>
                             <span class="payment-choice-mark"></span>
-                            <span>التسبيق عند التواصل</span>
-                        </label>
-                        <label class="payment-choice">
-                            <input type="radio" name="paymentMethod" value="الدفع الإلكتروني">
-                            <span class="payment-choice-mark"></span>
-                            <span>الدفع الإلكتروني</span>
+                            <span>التسبيق عند التواصل عبر الواتساب</span>
                         </label>
                     </div>
-                    <div class="payment-badges" aria-label="طرق الدفع المتاحة">
-                        <div class="payment-badge payment-visa" title="Visa">VISA</div>
-                        <div class="payment-badge payment-mastercard" title="Mastercard"><span class="mc-mark"><i></i><i></i></span><b>mastercard</b></div>
-                        <div class="payment-badge payment-paypal" title="PayPal"><span class="paypal-mark">P</span><b>PayPal</b></div>
-                        <div class="payment-badge payment-apple" title="Apple Pay"><span class="apple-mark">●</span><b>Pay</b></div>
-                        <div class="payment-badge payment-google" title="Google Pay"><span class="google-mark">G</span><b>Pay</b></div>
-                        <div class="payment-badge payment-stripe" title="Stripe">stripe</div>
+                    <div class="payment-note">
+                        التسبيق كيتخلص عبر التحويل البنكي أو كاش بلوس (Cash Plus) بعد التواصل مع المعلم عبر الواتساب قبل بدء التفصيل.
                     </div>
-                    <div class="payment-note">سيتم تأكيد طريقة دفع التسبيق معكم عبر الواتساب قبل بدء التفصيل.</div>
-                    <div class="field-error" id="err-payment">اختر طريقة الدفع أو التسبيق</div>
-
-                    <div class="online-payment-fields" id="onlinePaymentPanel" hidden>
-                        <div class="online-payment-heading">
-                            <div>
-                                <strong>بيانات البطاقة</strong>
-                                <span>دفع آمن ومشفّر</span>
-                            </div>
-                            <span class="secure-lock" aria-hidden="true">⌑</span>
-                        </div>
-                        <div class="card-field">
-                            <label class="form-label" for="cardNumber">
-                                <span class="label-icon">▣</span> رقم البطاقة
-                            </label>
-                            <div class="card-input-wrap">
-                                <span class="card-input-icon" aria-hidden="true">▤</span>
-                                <input type="text" id="cardNumber" class="form-input card-input" placeholder="0000 0000 0000 0000" inputmode="numeric" autocomplete="cc-number" maxlength="19" aria-describedby="err-cardNumber">
-                            </div>
-                            <div class="field-error" id="err-cardNumber">أدخل رقم بطاقة صحيحاً</div>
-                        </div>
-                        <div class="card-field-grid">
-                            <div class="card-field">
-                                <label class="form-label" for="cardExpiry">
-                                    <span class="label-icon">◷</span> تاريخ الانتهاء
-                                </label>
-                                <input type="text" id="cardExpiry" class="form-input card-input" placeholder="MM/YY" inputmode="numeric" autocomplete="cc-exp" maxlength="5" aria-describedby="err-cardExpiry">
-                                <div class="field-error" id="err-cardExpiry">أدخل التاريخ بصيغة MM/YY</div>
-                            </div>
-                            <div class="card-field">
-                                <label class="form-label" for="cardCvv">
-                                    <span class="label-icon">⌁</span> رمز الأمان
-                                    <button type="button" class="security-tooltip" title="رمز CVV هو آخر 3 أو 4 أرقام خلف البطاقة" aria-label="ما هو رمز الأمان؟">?</button>
-                                </label>
-                                <input type="password" id="cardCvv" class="form-input card-input" placeholder="CVV" inputmode="numeric" autocomplete="cc-csc" maxlength="4" aria-describedby="err-cardCvv">
-                                <div class="field-error" id="err-cardCvv">أدخل رمز الأمان</div>
-                            </div>
-                        </div>
-                        <div class="card-safety-note"><span>✦</span> لن يتم إرسال بيانات البطاقة عبر الواتساب أو حفظها في الطلب.</div>
-                    </div>
+                    <div class="field-error" id="err-payment">اختر طريقة التسبيق</div>
 
                     <div class="order-summary-box" id="orderSummaryBox">
                         <div class="summary-heading">
@@ -683,7 +634,7 @@
     <!-- ═══════════════════════════════════════════
          PRIVATE POS DASHBOARD
     ════════════════════════════════════════════ -->
-    <div class="pos-modal-overlay" id="posDashboard" onclick="handlePosOverlayClick(event)" aria-hidden="true">
+    <div class="pos-modal-overlay" id="posDashboard" data-pos-pin="1234" onclick="handlePosOverlayClick(event)" aria-hidden="true">
         <section class="pos-dashboard" role="dialog" aria-modal="true" aria-labelledby="posTitle">
             <button class="modal-close-btn pos-close-btn" type="button" onclick="closePosDashboard()" aria-label="إغلاق لوحة الحسابات">&#10005;</button>
             <div class="pos-header">
@@ -691,35 +642,50 @@
                 <h2 id="posTitle">لوحة الحسابات <span>(الكيس / POS)</span></h2>
                 <p>متابعة الطلبات والتسبيقات من نفس الموقع</p>
             </div>
-            <div class="pos-stats" id="posStats">
-                <div class="pos-stat"><span>إيراد اليوم</span><strong id="posTodayRevenue">0 د.م</strong></div>
-                <div class="pos-stat"><span>إيراد هذا الأسبوع</span><strong id="posWeekRevenue">0 د.م</strong></div>
-                <div class="pos-stat"><span>التسبيقات المعلقة</span><strong id="posPendingDeposits">0 د.م</strong></div>
-                <div class="pos-stat"><span>عدد الطلبات</span><strong id="posOrderCount">0</strong></div>
+
+            <!-- قفل الكود السري (PIN) -->
+            <div class="pos-lock-screen" id="posPinLock">
+                <h3>إدخال الكود السري (PIN)</h3>
+                <p>المرجو إدخال الكود السري لفتح لوحة الحسابات.</p>
+                <form class="pos-pin-form" id="posPinForm" onsubmit="verifyPosPin(event)">
+                    <input type="password" id="posPinInput" class="form-input pos-pin-input" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off" required>
+                    <button type="submit" class="pos-refresh-btn">دخول</button>
+                </form>
+                <div class="field-error" id="posPinError" style="display:none">الكود السري غير صحيح</div>
             </div>
-            <div class="pos-toolbar">
-                <div>
-                    <h3>الطلبات الأخيرة</h3>
-                    <span id="posLastUpdated">—</span>
+
+            <!-- محتوى لوحة الحسابات (يبقى مخفياً حتى إدخال الكود الصحيح) -->
+            <div class="pos-content" id="posLockedContent" hidden>
+                <div class="pos-stats" id="posStats">
+                    <div class="pos-stat"><span>إيراد اليوم</span><strong id="posTodayRevenue">0 د.م</strong></div>
+                    <div class="pos-stat"><span>إيراد هذا الأسبوع</span><strong id="posWeekRevenue">0 د.م</strong></div>
+                    <div class="pos-stat"><span>التسبيقات المعلقة</span><strong id="posPendingDeposits">0 د.م</strong></div>
+                    <div class="pos-stat"><span>عدد الطلبات</span><strong id="posOrderCount">0</strong></div>
                 </div>
-                <button class="pos-refresh-btn" type="button" onclick="loadPosOrders()">↻ تحديث البيانات</button>
-            </div>
-            <div class="pos-feedback" id="posFeedback" role="status"></div>
-            <div class="pos-table-wrap">
-                <table class="pos-table">
-                    <thead>
-                        <tr>
-                            <th>العميل / المنتج</th>
-                            <th>التفاصيل</th>
-                            <th>الدفع</th>
-                            <th>المبالغ</th>
-                            <th>الحالة</th>
-                        </tr>
-                    </thead>
-                    <tbody id="posOrdersBody">
-                        <tr><td colspan="5" class="pos-empty">لا توجد طلبات بعد</td></tr>
-                    </tbody>
-                </table>
+                <div class="pos-toolbar">
+                    <div>
+                        <h3>الطلبات الأخيرة</h3>
+                        <span id="posLastUpdated">—</span>
+                    </div>
+                    <button class="pos-refresh-btn" type="button" onclick="loadPosOrders()">↻ تحديث البيانات</button>
+                </div>
+                <div class="pos-feedback" id="posFeedback" role="status"></div>
+                <div class="pos-table-wrap">
+                    <table class="pos-table">
+                        <thead>
+                            <tr>
+                                <th>العميل / المنتج</th>
+                                <th>التفاصيل</th>
+                                <th>الدفع</th>
+                                <th>المبالغ</th>
+                                <th>الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="posOrdersBody">
+                            <tr><td colspan="5" class="pos-empty">لا توجد طلبات بعد</td></tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </section>
     </div>
@@ -731,5 +697,62 @@
 
     <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
     <script src="/script.js"></script>
+    <script>
+        (function () {
+            const POS_PIN = document.getElementById('posDashboard')?.dataset.posPin || '1234';
+            let posUnlocked = false;
+
+            function showPinLock() {
+                const lockEl = document.getElementById('posPinLock');
+                const contentEl = document.getElementById('posLockedContent');
+                const inputEl = document.getElementById('posPinInput');
+                const errEl = document.getElementById('posPinError');
+                if (lockEl) lockEl.hidden = false;
+                if (contentEl) contentEl.hidden = true;
+                if (errEl) errEl.style.display = 'none';
+                if (inputEl) {
+                    inputEl.value = '';
+                    setTimeout(() => inputEl.focus(), 50);
+                }
+            }
+
+            window.verifyPosPin = function (event) {
+                event.preventDefault();
+                const inputEl = document.getElementById('posPinInput');
+                const errEl = document.getElementById('posPinError');
+                const lockEl = document.getElementById('posPinLock');
+                const contentEl = document.getElementById('posLockedContent');
+
+                if (inputEl && inputEl.value.trim() === POS_PIN) {
+                    posUnlocked = true;
+                    if (errEl) errEl.style.display = 'none';
+                    if (lockEl) lockEl.hidden = true;
+                    if (contentEl) contentEl.hidden = false;
+                    if (typeof window.loadPosOrders === 'function') {
+                        window.loadPosOrders();
+                    }
+                } else {
+                    if (errEl) errEl.style.display = 'block';
+                    if (inputEl) {
+                        inputEl.value = '';
+                        inputEl.focus();
+                    }
+                }
+            };
+
+            const origToggle = window.togglePosDashboard;
+            window.togglePosDashboard = function () {
+                if (typeof origToggle === 'function') origToggle();
+                if (!posUnlocked) showPinLock();
+            };
+
+            const origClose = window.closePosDashboard;
+            window.closePosDashboard = function () {
+                posUnlocked = false;
+                showPinLock();
+                if (typeof origClose === 'function') origClose();
+            };
+        })();
+    </script>
 </body>
 </html>
