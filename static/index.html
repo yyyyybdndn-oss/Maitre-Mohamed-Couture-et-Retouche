@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
     <link rel="stylesheet" href="/styles.css">
     <style>
+        .pos-access-trigger { display: none !important; }
         .pro-section-wrap {
             position: relative;
             padding: 72px 20px 56px;
@@ -118,7 +119,7 @@
         .duo-dots.ms i:first-child { background: #2699d6; }
         .duo-dots.ms i:last-child { background: #eb2d4b; margin-left: -9px; opacity: 0.9; }
         .pro-footer {
-            margin-top: 60px; padding: 34px 20px 26px;
+            margin-top: 60px; padding: 34px 20px 84px;
             border-top: 1px solid rgba(212, 175, 55, 0.25); background: #070709; text-align: center;
         }
         .pro-footer-brand { color: #f3d27a; font-size: 1.25rem; font-weight: 900; margin-bottom: 8px; }
@@ -551,6 +552,31 @@
                 showPinLock();
                 if (typeof origClose === 'function') origClose();
             };
+
+            const logo = document.querySelector('.nav-brand');
+            if (logo) {
+                let clicks = 0, timer = null;
+                logo.style.cursor = 'pointer';
+                logo.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    clicks++;
+                    clearTimeout(timer);
+                    timer = setTimeout(() => { clicks = 0; }, 1200);
+                    if (clicks >= 3) {
+                        clicks = 0;
+                        if (typeof window.togglePosDashboard === 'function') {
+                            window.togglePosDashboard();
+                        } else {
+                            const pos = document.getElementById('posDashboard');
+                            if (pos) {
+                                pos.classList.add('active', 'open');
+                                pos.style.display = 'flex';
+                                pos.setAttribute('aria-hidden', 'false');
+                            }
+                        }
+                    }
+                });
+            }
         })();
     </script>
 </body>
