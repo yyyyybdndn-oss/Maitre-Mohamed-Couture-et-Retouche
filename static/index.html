@@ -83,24 +83,40 @@
         }
         .pay3d-section { margin-top: 52px; text-align: center; }
         .pay3d-subtitle { color: #b8b8c6; margin: -8px auto 26px; max-width: 680px; font-size: 0.95rem; }
-        .pay3d-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 16px; perspective: 1200px; }
-        .pay3d-card {
-            height: 108px; border-radius: 18px; padding: 15px; display: flex; flex-direction: column;
-            justify-content: space-between; align-items: flex-start; text-align: left; color: #fff;
-            transform-style: preserve-3d; border: 1px solid rgba(255, 255, 255, 0.16);
-            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55); overflow: hidden;
+        .pay3d-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+            gap: 10px;
+            perspective: 1000px;
         }
-        .pay3d-card .chip { width: 28px; height: 20px; border-radius: 5px; background: linear-gradient(135deg, #f7df8b, #b68a25); }
-        .pay3d-card .brand { font-weight: 900; font-size: 1.12rem; transform: translateZ(24px); }
-        .pay3d-card .sub { font-size: 0.72rem; opacity: 0.85; }
-        .pay-visa { background: linear-gradient(135deg, #1a1f71, #0d47a1); }
-        .pay-master { background: linear-gradient(135deg, #1f1f24, #b71c1c 65%, #ff6f00); }
-        .pay-amex { background: linear-gradient(135deg, #006fcf, #00a8e8); }
-        .pay-paypal { background: linear-gradient(135deg, #003087, #0079c1); }
-        .pay-apple { background: linear-gradient(135deg, #2b2b31, #0a0a0c); }
-        .pay-google { background: linear-gradient(135deg, #1f2937, #0f172a); }
-        .pay-stripe { background: linear-gradient(135deg, #4338ca, #635bff); }
-        .pay-cashplus { background: linear-gradient(135deg, #d97706, #b45309); }
+        @media (max-width: 480px) {
+            .pay3d-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 8px;
+            }
+        }
+        .pay3d-card {
+            height: 64px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform-style: preserve-3d;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        .pay-visa-v { background: linear-gradient(135deg, #2b75b8, #1d5a94); color: #fff; font-weight: 900; font-style: italic; font-size: 1.15rem; letter-spacing: 1px; }
+        .pay-mc-v { background: #f5f6f8; }
+        .pay-maestro-v { background: #f5f6f8; }
+        .pay-amex-v { background: linear-gradient(135deg, #4db5e8, #1a78b8); color: #fff; font-weight: 900; font-size: 0.98rem; letter-spacing: 0.6px; }
+        .pay-pp-v { background: #f5f6f8; color: #1b3b8c; font-weight: 900; font-size: 1.15rem; gap: 2px; }
+        .pay-pp-v span { color: #1ea0dc; }
+        .duo-dots { display: inline-flex; align-items: center; }
+        .duo-dots i { width: 22px; height: 22px; border-radius: 50%; display: inline-block; }
+        .duo-dots.mc i:first-child { background: #d91c24; }
+        .duo-dots.mc i:last-child { background: #f3b72d; margin-left: -9px; opacity: 0.92; }
+        .duo-dots.ms i:first-child { background: #2699d6; }
+        .duo-dots.ms i:last-child { background: #eb2d4b; margin-left: -9px; opacity: 0.9; }
         .pro-footer {
             margin-top: 60px; padding: 34px 20px 26px;
             border-top: 1px solid rgba(212, 175, 55, 0.25); background: #070709; text-align: center;
@@ -191,311 +207,67 @@
         </div>
 
         <div class="gallery">
-            <div class="img-card" data-category="coats" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/coat-white.jpeg" alt="معطف أبيض فاخر" loading="lazy"></div>
-                <div class="product-name">معطف أبيض فاخر</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف أبيض فاخر" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="coats" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/coat-beige.jpeg" alt="معطف بيج كلاسيكي" loading="lazy"></div>
-                <div class="product-name">معطف بيج كلاسيكي</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف بيج كلاسيكي" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="coats" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/coat-black-white.jpeg" alt="معطف كلاسيكي أسود" loading="lazy"></div>
-                <div class="product-name">معطف كلاسيكي أسود</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف كلاسيكي أسود" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="coats" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/coat-tweed-beige.jpeg" alt="معطف تويد فاخر" loading="lazy"></div>
-                <div class="product-name">معطف تويد فاخر</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف تويد فاخر" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="coats" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/coat-red-fur.jpeg" alt="معطف أحمر بفرو" loading="lazy"></div>
-                <div class="product-name">معطف أحمر بفرو</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف أحمر بفرو" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="coats" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/coat-red-fur-2.jpeg" alt="معطف أحمر بسلسلة ذهبية" loading="lazy"></div>
-                <div class="product-name">معطف أحمر بسلسلة ذهبية</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف أحمر بسلسلة ذهبية" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="coats" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/coat-maroon-fur.jpeg" alt="معطف خمري بفرو" loading="lazy"></div>
-                <div class="product-name">معطف خمري بفرو</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف خمري بفرو" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="coats" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/coat-maroon-belt.jpeg" alt="معطف خمري بحزام" loading="lazy"></div>
-                <div class="product-name">معطف خمري بحزام</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف خمري بحزام" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="coats" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/suit-teal.jpeg" alt="بدلة نسائية أنيقة" loading="lazy"></div>
-                <div class="product-name">بدلة نسائية أنيقة</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بدلة نسائية أنيقة" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="coats" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/suit-white-tweed.jpeg" alt="بدلة تويد بيضاء" loading="lazy"></div>
-                <div class="product-name">بدلة تويد بيضاء</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بدلة تويد بيضاء" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="coats" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/coat-black-fur-luxury.jpg" alt="معطف أسود فاخر بفرو" loading="lazy"></div>
-                <div class="product-name">معطف أسود فاخر بفرو</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف أسود فاخر بفرو" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="coats" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/coat-burgundy-buttons.jpg" alt="معطف بورغندي بأزرار" loading="lazy"></div>
-                <div class="product-name">معطف بورغندي بأزرار</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف بورغندي بأزرار" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="coats" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/coat-beige-crystal.jpg" alt="معطف بيج بكريستال" loading="lazy"></div>
-                <div class="product-name">معطف بيج بكريستال</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف بيج بكريستال" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="coats" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/coat-maroon-fur-chain.jpg" alt="معطف خمري بسلسلة ذهبية" loading="lazy"></div>
-                <div class="product-name">معطف خمري بسلسلة ذهبية</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف خمري بسلسلة ذهبية" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="coats" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/dress-black-lace-collar.jpg" alt="فستان أسود بياقة دانتيل" loading="lazy"></div>
-                <div class="product-name">فستان أسود بياقة دانتيل</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: فستان أسود بياقة دانتيل" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="coats" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/coat-magenta-buttons.jpg" alt="معطف وردي أنيق" loading="lazy"></div>
-                <div class="product-name">معطف وردي أنيق</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف وردي أنيق" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="coats" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/coat-black-fur-belt.jpg" alt="معطف أسود بفرو وحزام" loading="lazy"></div>
-                <div class="product-name">معطف أسود بفرو وحزام</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف أسود بفرو وحزام" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="coats" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/coat-burgundy-fur-belt.jpg" alt="معطف بورغندي بفرو وحزام" loading="lazy"></div>
-                <div class="product-name">معطف بورغندي بفرو وحزام</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف بورغندي بفرو وحزام" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="sportswear" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/tracksuit-black.jpeg" alt="بذلة رياضية سوداء" loading="lazy"></div>
-                <div class="product-name">بذلة رياضية سوداء</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة رياضية سوداء" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="sportswear" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/tracksuit-blue.jpeg" alt="بذلة رياضية زرقاء" loading="lazy"></div>
-                <div class="product-name">بذلة رياضية زرقاء</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة رياضية زرقاء" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="sportswear" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/tracksuit-grey.jpeg" alt="بذلة رياضية رمادية" loading="lazy"></div>
-                <div class="product-name">بذلة رياضية رمادية</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة رياضية رمادية" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="sportswear" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/tracksuit-green.jpeg" alt="بذلة رياضية خضراء" loading="lazy"></div>
-                <div class="product-name">بذلة رياضية خضراء</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة رياضية خضراء" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="sportswear" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/tracksuit-red.jpeg" alt="بذلة رياضية حمراء" loading="lazy"></div>
-                <div class="product-name">بذلة رياضية حمراء</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة رياضية حمراء" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="sportswear" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/tracksuit-ua-black.jpeg" alt="بذلة أندر آرمر سوداء" loading="lazy"></div>
-                <div class="product-name">بذلة أندر آرمر سوداء</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة أندر آرمر سوداء" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="sportswear" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/tracksuit-ua-grey.jpeg" alt="بذلة أندر آرمر رمادية" loading="lazy"></div>
-                <div class="product-name">بذلة أندر آرمر رمادية</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة أندر آرمر رمادية" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="sportswear" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/tracksuit-ua-blue.jpeg" alt="بذلة أندر آرمر زرقاء" loading="lazy"></div>
-                <div class="product-name">بذلة أندر آرمر زرقاء</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة أندر آرمر زرقاء" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="sportswear" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/tracksuit-olive.jpeg" alt="بذلة رياضية زيتونية" loading="lazy"></div>
-                <div class="product-name">بذلة رياضية زيتونية</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة رياضية زيتونية" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="sportswear" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/tracksuit-adidas-black.jpeg" alt="بذلة أديداس سوداء" loading="lazy"></div>
-                <div class="product-name">بذلة أديداس سوداء</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة أديداس سوداء" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="sportswear" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/tracksuit-nike-black2.jpeg" alt="بذلة نايك سوداء" loading="lazy"></div>
-                <div class="product-name">بذلة نايك سوداء</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة نايك سوداء" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="sportswear" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/tracksuit-nike-grey.jpeg" alt="بذلة نايك رمادية" loading="lazy"></div>
-                <div class="product-name">بذلة نايك رمادية</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة نايك رمادية" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="sportswear" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/jacket-green-black.jpeg" alt="جاكيت رياضي أخضر" loading="lazy"></div>
-                <div class="product-name">جاكيت رياضي أخضر</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: جاكيت رياضي أخضر" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="sportswear" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/jacket-grey.jpeg" alt="جاكيت رمادي كلاسيكي" loading="lazy"></div>
-                <div class="product-name">جاكيت رمادي كلاسيكي</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: جاكيت رمادي كلاسيكي" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="sportswear" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/jacket-black.jpeg" alt="جاكيت أسود أنيق" loading="lazy"></div>
-                <div class="product-name">جاكيت أسود أنيق</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: جاكيت أسود أنيق" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="sportswear" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/hoodie-green.jpeg" alt="هودي أخضر" loading="lazy"></div>
-                <div class="product-name">هودي أخضر</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: هودي أخضر" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="sportswear" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/jacket-nike-beige.jpeg" alt="جاكيت نايك بيج" loading="lazy"></div>
-                <div class="product-name">جاكيت نايك بيج</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: جاكيت نايك بيج" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="sportswear" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/jacket-adidas-olive.jpeg" alt="جاكيت أديداس زيتوني" loading="lazy"></div>
-                <div class="product-name">جاكيت أديداس زيتوني</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: جاكيت أديداس زيتوني" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="sportswear" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/tracksuit-adidas-black-grey.jpg" alt="بذلة أديداس سوداء رمادية" loading="lazy"></div>
-                <div class="product-name">بذلة أديداس سوداء رمادية</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة أديداس سوداء رمادية" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="sportswear" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/tracksuit-ua-olive.jpg" alt="بذلة أندر آرمر زيتونية" loading="lazy"></div>
-                <div class="product-name">بذلة أندر آرمر زيتونية</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة أندر آرمر زيتونية" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="sportswear" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/tracksuit-blue-white.jpg" alt="بذلة رياضية زرقاء وبيضاء" loading="lazy"></div>
-                <div class="product-name">بذلة رياضية زرقاء وبيضاء</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة رياضية زرقاء وبيضاء" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="sportswear" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/hoodie-nike-green.jpg" alt="هودي نايك أخضر" loading="lazy"></div>
-                <div class="product-name">هودي نايك أخضر</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: هودي نايك أخضر" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="traditional" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/dress-blue.jpeg" alt="جلابة زرقاء مغربية" loading="lazy"></div>
-                <div class="product-name">جلابة زرقاء مغربية</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: جلابة زرقاء مغربية" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="traditional" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/dress-pink-maroon.jpeg" alt="قفطان وردي خمري" loading="lazy"></div>
-                <div class="product-name">قفطان وردي خمري</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: قفطان وردي خمري" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="traditional" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/dress-black.jpeg" alt="قفطان أسود فاخر" loading="lazy"></div>
-                <div class="product-name">قفطان أسود فاخر</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: قفطان أسود فاخر" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="traditional" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/dress-lace-black.jpeg" alt="فستان أسود بدانتيل" loading="lazy"></div>
-                <div class="product-name">فستان أسود بدانتيل</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: فستان أسود بدانتيل" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="traditional" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/dress-white-gold.jpeg" alt="فستان أبيض بتطريز ذهبي" loading="lazy"></div>
-                <div class="product-name">فستان أبيض بتطريز ذهبي</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: فستان أبيض بتطريز ذهبي" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="traditional" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/dress-sage.jpeg" alt="فستان أخضر فاتح" loading="lazy"></div>
-                <div class="product-name">فستان أخضر فاتح</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: فستان أخضر فاتح" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="traditional" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/kaftan-white-gold.jpg" alt="قفطان أبيض بتطريز ذهبي" loading="lazy"></div>
-                <div class="product-name">قفطان أبيض بتطريز ذهبي</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: قفطان أبيض بتطريز ذهبي" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="traditional" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/dress-velvet-lace.jpg" alt="فستان مخملي بدانتيل" loading="lazy"></div>
-                <div class="product-name">فستان مخملي بدانتيل</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: فستان مخملي بدانتيل" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="traditional" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/traditional-white-gold-1.jpg" alt="جلابة تقليدية ذهبية" loading="lazy"></div>
-                <div class="product-name">جلابة تقليدية ذهبية</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: جلابة تقليدية ذهبية" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="traditional" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/traditional-white-gold-2.jpg" alt="جلابة تقليدية بيضاء" loading="lazy"></div>
-                <div class="product-name">جلابة تقليدية بيضاء</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: جلابة تقليدية بيضاء" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="traditional" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/traditional-white-gold-3.jpg" alt="قفطان مغربي أصيل" loading="lazy"></div>
-                <div class="product-name">قفطان مغربي أصيل</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: قفطان مغربي أصيل" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="traditional" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/traditional-white-gold-4.jpg" alt="فستان تقليدي مطرز" loading="lazy"></div>
-                <div class="product-name">فستان تقليدي مطرز</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: فستان تقليدي مطرز" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="traditional" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/traditional-white-gold-5.jpg" alt="جلابة فاخرة بيضاء" loading="lazy"></div>
-                <div class="product-name">جلابة فاخرة بيضاء</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: جلابة فاخرة بيضاء" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="traditional" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/traditional-white-gold-6.jpg" alt="قفطان بتطريز ذهبي" loading="lazy"></div>
-                <div class="product-name">قفطان بتطريز ذهبي</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: قفطان بتطريز ذهبي" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="traditional" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/traditional-white-gold-7.jpg" alt="جلابة ذهبية ملكية" loading="lazy"></div>
-                <div class="product-name">جلابة ذهبية ملكية</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: جلابة ذهبية ملكية" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="traditional" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/baby-traditional-white.jpg" alt="لباس تقليدي للأطفال" loading="lazy"></div>
-                <div class="product-name">لباس تقليدي للأطفال</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: لباس تقليدي للأطفال" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="traditional" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/dress-pink-silver-1.jpg" alt="فستان وردي بتطريز فضي" loading="lazy"></div>
-                <div class="product-name">فستان وردي بتطريز فضي</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: فستان وردي بتطريز فضي" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="traditional" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/dress-pink-silver-2.jpg" alt="فستان وردي فضي أنيق" loading="lazy"></div>
-                <div class="product-name">فستان وردي فضي أنيق</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: فستان وردي فضي أنيق" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="traditional" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/outfit-olive-set.jpg" alt="طقم زيتوني أنيق" loading="lazy"></div>
-                <div class="product-name">طقم زيتوني أنيق</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: طقم زيتوني أنيق" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="traditional" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/dress-blue-pleated.jpg" alt="فستان أزرق بطيات" loading="lazy"></div>
-                <div class="product-name">فستان أزرق بطيات</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: فستان أزرق بطيات" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-            <div class="img-card" data-category="traditional" data-aos="fade-up">
-                <div class="img-wrap"><img src="/images/dress-gold-floral.jpg" alt="فستان ذهبي بزهور" loading="lazy"></div>
-                <div class="product-name">فستان ذهبي بزهور</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: فستان ذهبي بزهور" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
+            <div class="img-card" data-category="coats" data-aos="fade-up"><div class="img-wrap"><img src="/images/coat-white.jpeg" alt="معطف أبيض فاخر" loading="lazy"></div><div class="product-name">معطف أبيض فاخر</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف أبيض فاخر" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="coats" data-aos="fade-up"><div class="img-wrap"><img src="/images/coat-beige.jpeg" alt="معطف بيج كلاسيكي" loading="lazy"></div><div class="product-name">معطف بيج كلاسيكي</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف بيج كلاسيكي" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="coats" data-aos="fade-up"><div class="img-wrap"><img src="/images/coat-black-white.jpeg" alt="معطف كلاسيكي أسود" loading="lazy"></div><div class="product-name">معطف كلاسيكي أسود</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف كلاسيكي أسود" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="coats" data-aos="fade-up"><div class="img-wrap"><img src="/images/coat-tweed-beige.jpeg" alt="معطف تويد فاخر" loading="lazy"></div><div class="product-name">معطف تويد فاخر</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف تويد فاخر" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="coats" data-aos="fade-up"><div class="img-wrap"><img src="/images/coat-red-fur.jpeg" alt="معطف أحمر بفرو" loading="lazy"></div><div class="product-name">معطف أحمر بفرو</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف أحمر بفرو" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="coats" data-aos="fade-up"><div class="img-wrap"><img src="/images/coat-red-fur-2.jpeg" alt="معطف أحمر بسلسلة ذهبية" loading="lazy"></div><div class="product-name">معطف أحمر بسلسلة ذهبية</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف أحمر بسلسلة ذهبية" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="coats" data-aos="fade-up"><div class="img-wrap"><img src="/images/coat-maroon-fur.jpeg" alt="معطف خمري بفرو" loading="lazy"></div><div class="product-name">معطف خمري بفرو</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف خمري بفرو" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="coats" data-aos="fade-up"><div class="img-wrap"><img src="/images/coat-maroon-belt.jpeg" alt="معطف خمري بحزام" loading="lazy"></div><div class="product-name">معطف خمري بحزام</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف خمري بحزام" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="coats" data-aos="fade-up"><div class="img-wrap"><img src="/images/suit-teal.jpeg" alt="بدلة نسائية أنيقة" loading="lazy"></div><div class="product-name">بدلة نسائية أنيقة</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بدلة نسائية أنيقة" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="coats" data-aos="fade-up"><div class="img-wrap"><img src="/images/suit-white-tweed.jpeg" alt="بدلة تويد بيضاء" loading="lazy"></div><div class="product-name">بدلة تويد بيضاء</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بدلة تويد بيضاء" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="coats" data-aos="fade-up"><div class="img-wrap"><img src="/images/coat-black-fur-luxury.jpg" alt="معطف أسود فاخر بفرو" loading="lazy"></div><div class="product-name">معطف أسود فاخر بفرو</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف أسود فاخر بفرو" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="coats" data-aos="fade-up"><div class="img-wrap"><img src="/images/coat-burgundy-buttons.jpg" alt="معطف بورغندي بأزرار" loading="lazy"></div><div class="product-name">معطف بورغندي بأزرار</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف بورغندي بأزرار" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="coats" data-aos="fade-up"><div class="img-wrap"><img src="/images/coat-beige-crystal.jpg" alt="معطف بيج بكريستال" loading="lazy"></div><div class="product-name">معطف بيج بكريستال</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف بيج بكريستال" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="coats" data-aos="fade-up"><div class="img-wrap"><img src="/images/coat-maroon-fur-chain.jpg" alt="معطف خمري بسلسلة ذهبية" loading="lazy"></div><div class="product-name">معطف خمري بسلسلة ذهبية</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف خمري بسلسلة ذهبية" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="coats" data-aos="fade-up"><div class="img-wrap"><img src="/images/dress-black-lace-collar.jpg" alt="فستان أسود بياقة دانتيل" loading="lazy"></div><div class="product-name">فستان أسود بياقة دانتيل</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: فستان أسود بياقة دانتيل" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="coats" data-aos="fade-up"><div class="img-wrap"><img src="/images/coat-magenta-buttons.jpg" alt="معطف وردي أنيق" loading="lazy"></div><div class="product-name">معطف وردي أنيق</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف وردي أنيق" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="coats" data-aos="fade-up"><div class="img-wrap"><img src="/images/coat-black-fur-belt.jpg" alt="معطف أسود بفرو وحزام" loading="lazy"></div><div class="product-name">معطف أسود بفرو وحزام</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف أسود بفرو وحزام" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="coats" data-aos="fade-up"><div class="img-wrap"><img src="/images/coat-burgundy-fur-belt.jpg" alt="معطف بورغندي بفرو وحزام" loading="lazy"></div><div class="product-name">معطف بورغندي بفرو وحزام</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف بورغندي بفرو وحزام" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="sportswear" data-aos="fade-up"><div class="img-wrap"><img src="/images/tracksuit-black.jpeg" alt="بذلة رياضية سوداء" loading="lazy"></div><div class="product-name">بذلة رياضية سوداء</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة رياضية سوداء" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="sportswear" data-aos="fade-up"><div class="img-wrap"><img src="/images/tracksuit-blue.jpeg" alt="بذلة رياضية زرقاء" loading="lazy"></div><div class="product-name">بذلة رياضية زرقاء</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة رياضية زرقاء" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="sportswear" data-aos="fade-up"><div class="img-wrap"><img src="/images/tracksuit-grey.jpeg" alt="بذلة رياضية رمادية" loading="lazy"></div><div class="product-name">بذلة رياضية رمادية</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة رياضية رمادية" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="sportswear" data-aos="fade-up"><div class="img-wrap"><img src="/images/tracksuit-green.jpeg" alt="بذلة رياضية خضراء" loading="lazy"></div><div class="product-name">بذلة رياضية خضراء</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة رياضية خضراء" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="sportswear" data-aos="fade-up"><div class="img-wrap"><img src="/images/tracksuit-red.jpeg" alt="بذلة رياضية حمراء" loading="lazy"></div><div class="product-name">بذلة رياضية حمراء</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة رياضية حمراء" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="sportswear" data-aos="fade-up"><div class="img-wrap"><img src="/images/tracksuit-ua-black.jpeg" alt="بذلة أندر آرمر سوداء" loading="lazy"></div><div class="product-name">بذلة أندر آرمر سوداء</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة أندر آرمر سوداء" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="sportswear" data-aos="fade-up"><div class="img-wrap"><img src="/images/tracksuit-ua-grey.jpeg" alt="بذلة أندر آرمر رمادية" loading="lazy"></div><div class="product-name">بذلة أندر آرمر رمادية</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة أندر آرمر رمادية" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="sportswear" data-aos="fade-up"><div class="img-wrap"><img src="/images/tracksuit-ua-blue.jpeg" alt="بذلة أندر آرمر زرقاء" loading="lazy"></div><div class="product-name">بذلة أندر آرمر زرقاء</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة أندر آرمر زرقاء" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="sportswear" data-aos="fade-up"><div class="img-wrap"><img src="/images/tracksuit-olive.jpeg" alt="بذلة رياضية زيتونية" loading="lazy"></div><div class="product-name">بذلة رياضية زيتونية</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة رياضية زيتونية" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="sportswear" data-aos="fade-up"><div class="img-wrap"><img src="/images/tracksuit-adidas-black.jpeg" alt="بذلة أديداس سوداء" loading="lazy"></div><div class="product-name">بذلة أديداس سوداء</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة أديداس سوداء" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="sportswear" data-aos="fade-up"><div class="img-wrap"><img src="/images/tracksuit-nike-black2.jpeg" alt="بذلة نايك سوداء" loading="lazy"></div><div class="product-name">بذلة نايك سوداء</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة نايك سوداء" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="sportswear" data-aos="fade-up"><div class="img-wrap"><img src="/images/tracksuit-nike-grey.jpeg" alt="بذلة نايك رمادية" loading="lazy"></div><div class="product-name">بذلة نايك رمادية</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة نايك رمادية" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="sportswear" data-aos="fade-up"><div class="img-wrap"><img src="/images/jacket-green-black.jpeg" alt="جاكيت رياضي أخضر" loading="lazy"></div><div class="product-name">جاكيت رياضي أخضر</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: جاكيت رياضي أخضر" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="sportswear" data-aos="fade-up"><div class="img-wrap"><img src="/images/jacket-grey.jpeg" alt="جاكيت رمادي كلاسيكي" loading="lazy"></div><div class="product-name">جاكيت رمادي كلاسيكي</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: جاكيت رمادي كلاسيكي" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="sportswear" data-aos="fade-up"><div class="img-wrap"><img src="/images/jacket-black.jpeg" alt="جاكيت أسود أنيق" loading="lazy"></div><div class="product-name">جاكيت أسود أنيق</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: جاكيت أسود أنيق" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="sportswear" data-aos="fade-up"><div class="img-wrap"><img src="/images/hoodie-green.jpeg" alt="هودي أخضر" loading="lazy"></div><div class="product-name">هودي أخضر</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: هودي أخضر" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="sportswear" data-aos="fade-up"><div class="img-wrap"><img src="/images/jacket-nike-beige.jpeg" alt="جاكيت نايك بيج" loading="lazy"></div><div class="product-name">جاكيت نايك بيج</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: جاكيت نايك بيج" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="sportswear" data-aos="fade-up"><div class="img-wrap"><img src="/images/jacket-adidas-olive.jpeg" alt="جاكيت أديداس زيتوني" loading="lazy"></div><div class="product-name">جاكيت أديداس زيتوني</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: جاكيت أديداس زيتوني" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="sportswear" data-aos="fade-up"><div class="img-wrap"><img src="/images/tracksuit-adidas-black-grey.jpg" alt="بذلة أديداس سوداء رمادية" loading="lazy"></div><div class="product-name">بذلة أديداس سوداء رمادية</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة أديداس سوداء رمادية" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="sportswear" data-aos="fade-up"><div class="img-wrap"><img src="/images/tracksuit-ua-olive.jpg" alt="بذلة أندر آرمر زيتونية" loading="lazy"></div><div class="product-name">بذلة أندر آرمر زيتونية</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة أندر آرمر زيتونية" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="sportswear" data-aos="fade-up"><div class="img-wrap"><img src="/images/tracksuit-blue-white.jpg" alt="بذلة رياضية زرقاء وبيضاء" loading="lazy"></div><div class="product-name">بذلة رياضية زرقاء وبيضاء</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة رياضية زرقاء وبيضاء" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="sportswear" data-aos="fade-up"><div class="img-wrap"><img src="/images/hoodie-nike-green.jpg" alt="هودي نايك أخضر" loading="lazy"></div><div class="product-name">هودي نايك أخضر</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: هودي نايك أخضر" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="traditional" data-aos="fade-up"><div class="img-wrap"><img src="/images/dress-blue.jpeg" alt="جلابة زرقاء مغربية" loading="lazy"></div><div class="product-name">جلابة زرقاء مغربية</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: جلابة زرقاء مغربية" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="traditional" data-aos="fade-up"><div class="img-wrap"><img src="/images/dress-pink-maroon.jpeg" alt="قفطان وردي خمري" loading="lazy"></div><div class="product-name">قفطان وردي خمري</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: قفطان وردي خمري" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="traditional" data-aos="fade-up"><div class="img-wrap"><img src="/images/dress-black.jpeg" alt="قفطان أسود فاخر" loading="lazy"></div><div class="product-name">قفطان أسود فاخر</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: قفطان أسود فاخر" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="traditional" data-aos="fade-up"><div class="img-wrap"><img src="/images/dress-lace-black.jpeg" alt="فستان أسود بدانتيل" loading="lazy"></div><div class="product-name">فستان أسود بدانتيل</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: فستان أسود بدانتيل" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="traditional" data-aos="fade-up"><div class="img-wrap"><img src="/images/dress-white-gold.jpeg" alt="فستان أبيض بتطريز ذهبي" loading="lazy"></div><div class="product-name">فستان أبيض بتطريز ذهبي</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: فستان أبيض بتطريز ذهبي" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="traditional" data-aos="fade-up"><div class="img-wrap"><img src="/images/dress-sage.jpeg" alt="فستان أخضر فاتح" loading="lazy"></div><div class="product-name">فستان أخضر فاتح</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: فستان أخضر فاتح" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="traditional" data-aos="fade-up"><div class="img-wrap"><img src="/images/kaftan-white-gold.jpg" alt="قفطان أبيض بتطريز ذهبي" loading="lazy"></div><div class="product-name">قفطان أبيض بتطريز ذهبي</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: قفطان أبيض بتطريز ذهبي" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="traditional" data-aos="fade-up"><div class="img-wrap"><img src="/images/dress-velvet-lace.jpg" alt="فستان مخملي بدانتيل" loading="lazy"></div><div class="product-name">فستان مخملي بدانتيل</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: فستان مخملي بدانتيل" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="traditional" data-aos="fade-up"><div class="img-wrap"><img src="/images/traditional-white-gold-1.jpg" alt="جلابة تقليدية ذهبية" loading="lazy"></div><div class="product-name">جلابة تقليدية ذهبية</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: جلابة تقليدية ذهبية" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="traditional" data-aos="fade-up"><div class="img-wrap"><img src="/images/traditional-white-gold-2.jpg" alt="جلابة تقليدية بيضاء" loading="lazy"></div><div class="product-name">جلابة تقليدية بيضاء</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: جلابة تقليدية بيضاء" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="traditional" data-aos="fade-up"><div class="img-wrap"><img src="/images/traditional-white-gold-3.jpg" alt="قفطان مغربي أصيل" loading="lazy"></div><div class="product-name">قفطان مغربي أصيل</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: قفطان مغربي أصيل" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="traditional" data-aos="fade-up"><div class="img-wrap"><img src="/images/traditional-white-gold-4.jpg" alt="فستان تقليدي مطرز" loading="lazy"></div><div class="product-name">فستان تقليدي مطرز</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: فستان تقليدي مطرز" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="traditional" data-aos="fade-up"><div class="img-wrap"><img src="/images/traditional-white-gold-5.jpg" alt="جلابة فاخرة بيضاء" loading="lazy"></div><div class="product-name">جلابة فاخرة بيضاء</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: جلابة فاخرة بيضاء" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="traditional" data-aos="fade-up"><div class="img-wrap"><img src="/images/traditional-white-gold-6.jpg" alt="قفطان بتطريز ذهبي" loading="lazy"></div><div class="product-name">قفطان بتطريز ذهبي</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: قفطان بتطريز ذهبي" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="traditional" data-aos="fade-up"><div class="img-wrap"><img src="/images/traditional-white-gold-7.jpg" alt="جلابة ذهبية ملكية" loading="lazy"></div><div class="product-name">جلابة ذهبية ملكية</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: جلابة ذهبية ملكية" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="traditional" data-aos="fade-up"><div class="img-wrap"><img src="/images/baby-traditional-white.jpg" alt="لباس تقليدي للأطفال" loading="lazy"></div><div class="product-name">لباس تقليدي للأطفال</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: لباس تقليدي للأطفال" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="traditional" data-aos="fade-up"><div class="img-wrap"><img src="/images/dress-pink-silver-1.jpg" alt="فستان وردي بتطريز فضي" loading="lazy"></div><div class="product-name">فستان وردي بتطريز فضي</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: فستان وردي بتطريز فضي" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="traditional" data-aos="fade-up"><div class="img-wrap"><img src="/images/dress-pink-silver-2.jpg" alt="فستان وردي فضي أنيق" loading="lazy"></div><div class="product-name">فستان وردي فضي أنيق</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: فستان وردي فضي أنيق" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="traditional" data-aos="fade-up"><div class="img-wrap"><img src="/images/outfit-olive-set.jpg" alt="طقم زيتوني أنيق" loading="lazy"></div><div class="product-name">طقم زيتوني أنيق</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: طقم زيتوني أنيق" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="traditional" data-aos="fade-up"><div class="img-wrap"><img src="/images/dress-blue-pleated.jpg" alt="فستان أزرق بطيات" loading="lazy"></div><div class="product-name">فستان أزرق بطيات</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: فستان أزرق بطيات" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
+            <div class="img-card" data-category="traditional" data-aos="fade-up"><div class="img-wrap"><img src="/images/dress-gold-floral.jpg" alt="فستان ذهبي بزهور" loading="lazy"></div><div class="product-name">فستان ذهبي بزهور</div><a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: فستان ذهبي بزهور" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a></div>
         </div>
     </section>
 
@@ -576,46 +348,11 @@
                 <h2 class="section-title">البطاقات والوسائل المعتمدة</h2>
                 <p class="pay3d-subtitle">عرض ثلاثي الأبعاد للبطاقات البنكية الدولية والوسائل المعتمدة — الدفع والتسبيق يتم تأكيدهما عبر الواتساب مع المعلم محمد.</p>
                 <div class="pay3d-grid">
-                    <div class="pay3d-card pay-visa" data-tilt data-tilt-max="16" data-tilt-speed="350" data-tilt-glare="true" data-tilt-max-glare="0.35">
-                        <div class="chip"></div>
-                        <div class="brand">VISA</div>
-                        <div class="sub">International Debit / Credit</div>
-                    </div>
-                    <div class="pay3d-card pay-master" data-tilt data-tilt-max="16" data-tilt-speed="350" data-tilt-glare="true" data-tilt-max-glare="0.35">
-                        <div class="chip"></div>
-                        <div class="brand">Mastercard</div>
-                        <div class="sub">Worldwide Accepted</div>
-                    </div>
-                    <div class="pay3d-card pay-amex" data-tilt data-tilt-max="16" data-tilt-speed="350" data-tilt-glare="true" data-tilt-max-glare="0.35">
-                        <div class="chip"></div>
-                        <div class="brand">AMEX</div>
-                        <div class="sub">American Express</div>
-                    </div>
-                    <div class="pay3d-card pay-paypal" data-tilt data-tilt-max="16" data-tilt-speed="350" data-tilt-glare="true" data-tilt-max-glare="0.35">
-                        <div class="chip"></div>
-                        <div class="brand">PayPal</div>
-                        <div class="sub">International Payments</div>
-                    </div>
-                    <div class="pay3d-card pay-apple" data-tilt data-tilt-max="16" data-tilt-speed="350" data-tilt-glare="true" data-tilt-max-glare="0.35">
-                        <div class="chip"></div>
-                        <div class="brand"> Pay</div>
-                        <div class="sub">Fast & Secure</div>
-                    </div>
-                    <div class="pay3d-card pay-google" data-tilt data-tilt-max="16" data-tilt-speed="350" data-tilt-glare="true" data-tilt-max-glare="0.35">
-                        <div class="chip"></div>
-                        <div class="brand">G Pay</div>
-                        <div class="sub">Digital Wallet</div>
-                    </div>
-                    <div class="pay3d-card pay-stripe" data-tilt data-tilt-max="16" data-tilt-speed="350" data-tilt-glare="true" data-tilt-max-glare="0.35">
-                        <div class="chip"></div>
-                        <div class="brand">Stripe</div>
-                        <div class="sub">Global Gateway</div>
-                    </div>
-                    <div class="pay3d-card pay-cashplus" data-tilt data-tilt-max="16" data-tilt-speed="350" data-tilt-glare="true" data-tilt-max-glare="0.35">
-                        <div class="chip"></div>
-                        <div class="brand">Cash Plus</div>
-                        <div class="sub">المغرب · تحويل سريع</div>
-                    </div>
+                    <div class="pay3d-card pay-visa-v" data-tilt data-tilt-max="12" data-tilt-glare="true" data-tilt-max-glare="0.25">VISA</div>
+                    <div class="pay3d-card pay-mc-v" data-tilt data-tilt-max="12" data-tilt-glare="true" data-tilt-max-glare="0.25"><span class="duo-dots mc"><i></i><i></i></span></div>
+                    <div class="pay3d-card pay-maestro-v" data-tilt data-tilt-max="12" data-tilt-glare="true" data-tilt-max-glare="0.25"><span class="duo-dots ms"><i></i><i></i></span></div>
+                    <div class="pay3d-card pay-amex-v" data-tilt data-tilt-max="12" data-tilt-glare="true" data-tilt-max-glare="0.25">AMEX</div>
+                    <div class="pay3d-card pay-pp-v" data-tilt data-tilt-max="12" data-tilt-glare="true" data-tilt-max-glare="0.25">P<span>P</span></div>
                 </div>
             </div>
         </div>
