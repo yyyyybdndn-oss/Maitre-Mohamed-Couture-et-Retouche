@@ -513,7 +513,10 @@
     <script>
         (function () {
             const POS_PIN = document.getElementById('posDashboard')?.dataset.posPin || '1234';
+            const WA_NUMBER = '212695495679';
+            const STORAGE_KEY = 'mm_pos_orders';
             let posUnlocked = false;
+
             function showPinLock() {
                 const lockEl = document.getElementById('posPinLock');
                 const contentEl = document.getElementById('posLockedContent');
@@ -524,6 +527,46 @@
                 if (errEl) errEl.style.display = 'none';
                 if (inputEl) { inputEl.value = ''; setTimeout(() => inputEl.focus(), 50); }
             }
+
+            function renderLocalPosOrders() {
+                const body = document.getElementById('posOrdersBody');
+                if (!body) return;
+                let orders = [];
+                try { orders = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (e) {}
+                if (!orders.length) return;
+
+                const totalSum = orders.reduce((acc, o) => acc + (parseFloat(o.total) || 0), 0);
+                const depositSum = orders.reduce((acc, o) => acc + (parseFloat(o.deposit) || 0), 0);
+                const todayEl = document.getElementById('posTodayRevenue');
+                const weekEl = document.getElementById('posWeekRevenue');
+                const pendingEl = document.getElementById('posPendingDeposits');
+                const countEl = document.getElementById('posOrderCount');
+                const updEl = document.getElementById('posLastUpdated');
+                if (todayEl) todayEl.textContent = totalSum + ' د.م';
+                if (weekEl) weekEl.textContent = totalSum + ' د.م';
+                if (pendingEl) pendingEl.textContent = depositSum + ' د.م';
+                if (countEl) countEl.textContent = String(orders.length);
+                if (updEl) updEl.textContent = new Date().toLocaleTimeString('ar-MA');
+
+                body.innerHTML = orders.map(o => `
+                    <tr>
+                        <td><strong>${o.name || ''}</strong><br><small>${o.product || ''}</small></td>
+                        <td>${o.phone || ''}<br><small>${o.delivery || ''}${o.address ? ' - ' + o.address : ''}</small></td>
+                        <td>واتساب / تسبيق</td>
+                        <td>الإجمالي: ${o.total || 0} د.م<br><small>تسبيق: ${o.deposit || 0} د.م</small></td>
+                        <td>${o.status || 'جديد'}</td>
+                    </tr>
+                `).join('');
+            }
+
+            const origLoadPos = window.loadPosOrders;
+            window.loadPosOrders = function () {
+                if (typeof origLoadPos === 'function') {
+                    try { origLoadPos(); } catch (e) {}
+                }
+                renderLocalPosOrders();
+            };
+
             window.verifyPosPin = function (event) {
                 event.preventDefault();
                 const inputEl = document.getElementById('posPinInput');
@@ -535,22 +578,42 @@
                     if (errEl) errEl.style.display = 'none';
                     if (lockEl) lockEl.hidden = true;
                     if (contentEl) contentEl.hidden = false;
-                    if (typeof window.loadPosOrders === 'function') window.loadPosOrders();
+                    window.loadPosOrders();
                 } else {
                     if (errEl) errEl.style.display = 'block';
                     if (inputEl) { inputEl.value = ''; inputEl.focus(); }
                 }
             };
+
             const origToggle = window.togglePosDashboard;
             window.togglePosDashboard = function () {
-                if (typeof origToggle === 'function') origToggle();
+                if (typeof origToggle === 'function') {
+                    origToggle();
+                } else {
+                    const pos = document.getElementById('posDashboard');
+                    if (pos) {
+                        pos.classList.add('active', 'open');
+                        pos.style.display = 'flex';
+                        pos.setAttribute('aria-hidden', 'false');
+                    }
+                }
                 if (!posUnlocked) showPinLock();
             };
+
             const origClose = window.closePosDashboard;
             window.closePosDashboard = function () {
                 posUnlocked = false;
                 showPinLock();
-                if (typeof origClose === 'function') origClose();
+                if (typeof origClose === 'function') {
+                    origClose();
+                } else {
+                    const pos = document.getElementById('posDashboard');
+                    if (pos) {
+                        pos.classList.remove('active', 'open');
+                        pos.style.display = 'none';
+                        pos.setAttribute('aria-hidden', 'true');
+                    }
+                }
             };
 
             const logo = document.querySelector('.nav-brand');
@@ -564,19 +627,60 @@
                     timer = setTimeout(() => { clicks = 0; }, 1200);
                     if (clicks >= 3) {
                         clicks = 0;
-                        if (typeof window.togglePosDashboard === 'function') {
-                            window.togglePosDashboard();
-                        } else {
-                            const pos = document.getElementById('posDashboard');
-                            if (pos) {
-                                pos.classList.add('active', 'open');
-                                pos.style.display = 'flex';
-                                pos.setAttribute('aria-hidden', 'false');
-                            }
-                        }
+                        window.togglePosDashboard();
                     }
                 });
             }
+
+            window.submitOrder = function (event) {
+                event.preventDefault();
+                const name = (document.getElementById('clientName')?.value || '').trim();
+                const phone = (document.getElementById('clientPhone')?.value || '').trim();
+                const delivery = (document.getElementById('deliveryOption')?.value || '').trim();
+                const address = (document.getElementById('clientAddress')?.value || '').trim();
+                const measurements = (document.getElementById('measurements')?.value || '').trim();
+                const total = (document.getElementById('estimatedTotal')?.value || '').trim();
+                const deposit = (document.getElementById('depositAmount')?.value || '').trim();
+                const product = (document.getElementById('modalProductName')?.textContent || document.getElementById('summaryProductName')?.textContent || 'طلب تفصيل خاص').trim();
+                const agreed = document.getElementById('advanceAgreement')?.checked;
+
+                if (!name || !phone || !delivery || (delivery !== 'الاستلام من الورشة في طنجة' && !address) || !agreed) {
+                    alert('عفاك عمر الاسم، رقم الهاتف، نوع التوصيل (والعنوان إلى كان توصيل)، ووافق على شرط التسبيق.');
+                    return;
+                }
+
+                const order = {
+                    id: 'MM-' + Date.now().toString().slice(-5),
+                    date: new Date().toLocaleString('ar-MA'),
+                    name, phone, product, delivery, address, measurements,
+                    total: parseFloat(total) || 0,
+                    deposit: parseFloat(deposit) || 0,
+                    status: 'جديد'
+                };
+                try {
+                    const orders = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+                    orders.unshift(order);
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+                    renderLocalPosOrders();
+                } catch (e) {}
+
+                const msg = [
+                    'مرحبا المعلم محمد، بغيت نأكد هاد الطلب:',
+                    `المنتج: ${product}`,
+                    `الاسم: ${name}`,
+                    `الهاتف: ${phone}`,
+                    `التوصيل: ${delivery}`,
+                    address ? `العنوان: ${address}` : '',
+                    measurements ? `المقاسات/التعديلات: ${measurements}` : '',
+                    total ? `السعر المتوقع: ${total} د.م` : '',
+                    deposit ? `التسبيق: ${deposit} د.م` : ''
+                ].filter(Boolean).join('\n');
+
+                const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+                window.open(waUrl, '_blank') || (window.location.href = waUrl);
+
+                if (typeof window.closeOrderModal === 'function') window.closeOrderModal();
+            };
         })();
     </script>
 </body>
