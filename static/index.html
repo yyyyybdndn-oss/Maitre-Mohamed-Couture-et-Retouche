@@ -126,6 +126,39 @@
         .pro-footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin: 12px 0 16px; }
         .pro-footer-links a { color: #d0d0dc; text-decoration: none; font-size: 0.9rem; }
         .pro-footer-copy { color: #8a8a98; font-size: 0.85rem; margin: 0; }
+
+        /* Thank You Modal (RTL) */
+        .ty-overlay {
+            position: fixed; inset: 0; z-index: 99999;
+            display: none; align-items: center; justify-content: center;
+            padding: 20px; background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(8px);
+            direction: rtl;
+        }
+        .ty-overlay.active { display: flex; }
+        .ty-card {
+            width: 100%; max-width: 440px;
+            background: linear-gradient(145deg, #17171f, #0d0d12);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 26px; padding: 36px 26px 30px;
+            text-align: center; color: #fff;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.75);
+        }
+        .ty-check-wrap {
+            width: 88px; height: 88px; margin: 0 auto 20px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #4ade80, #16a34a 70%, #14532d);
+            box-shadow: 0 12px 30px rgba(34, 197, 94, 0.45);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .ty-check-wrap svg { width: 46px; height: 46px; stroke: #fff; stroke-width: 4.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+        .ty-title { margin: 0 0 10px; font-size: 1.65rem; font-weight: 900; color: #f3d27a; }
+        .ty-msg { margin: 0 0 24px; color: #d8d8e4; font-size: 1rem; line-height: 1.7; }
+        .ty-btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 100%; padding: 14px 20px; border-radius: 14px; border: 0;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: #fff; font-size: 1.05rem; font-weight: 900; cursor: pointer;
+        }
     </style>
 </head>
 <body>
@@ -459,6 +492,17 @@
         </div>
     </div>
 
+    <div class="ty-overlay" id="thankYouModal" role="dialog" aria-modal="true" aria-labelledby="tyTitle">
+        <div class="ty-card">
+            <div class="ty-check-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <h2 class="ty-title" id="tyTitle">تم تأكيد طلبيتك بنجاح!</h2>
+            <p class="ty-msg">شكراً لثقتك بنا، سنتواصل معك قريباً لتأكيد العنوان وموعد التوصيل</p>
+            <button type="button" class="ty-btn" onclick="returnToHomeFromThankYou()">العودة للصفحة الرئيسية</button>
+        </div>
+    </div>
+
     <div class="pos-modal-overlay" id="posDashboard" data-pos-pin="1234" onclick="handlePosOverlayClick(event)" aria-hidden="true">
         <section class="pos-dashboard" role="dialog" aria-modal="true" aria-labelledby="posTitle">
             <button class="modal-close-btn pos-close-btn" type="button" onclick="closePosDashboard()" aria-label="إغلاق لوحة الحسابات">&#10005;</button>
@@ -632,6 +676,12 @@
                 });
             }
 
+            window.returnToHomeFromThankYou = function () {
+                const ty = document.getElementById('thankYouModal');
+                if (ty) ty.classList.remove('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+
             window.submitOrder = function (event) {
                 event.preventDefault();
                 const name = (document.getElementById('clientName')?.value || '').trim();
@@ -680,6 +730,10 @@
                 window.open(waUrl, '_blank') || (window.location.href = waUrl);
 
                 if (typeof window.closeOrderModal === 'function') window.closeOrderModal();
+                document.getElementById('orderForm')?.reset();
+
+                const ty = document.getElementById('thankYouModal');
+                if (ty) ty.classList.add('active');
             };
         })();
     </script>
