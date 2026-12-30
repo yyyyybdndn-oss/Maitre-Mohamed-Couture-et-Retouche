@@ -55,6 +55,57 @@
             box-sizing: border-box !important;
         }
 
+        /* شريط البحث الفوري في المعرض */
+        .gallery-search-bar {
+            max-width: 620px;
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(20, 20, 28, 0.88);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+        }
+        .gallery-search-bar input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            color: #fff;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.98rem;
+            outline: none;
+        }
+        .gallery-search-bar input::placeholder {
+            color: #a6a6b8;
+        }
+        .gallery-search-clear {
+            border: none;
+            border-radius: 999px;
+            padding: 6px 12px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #f3d27a;
+            font-weight: 700;
+            cursor: pointer;
+            display: none;
+        }
+        .gallery-search-meta {
+            text-align: center;
+            font-size: 0.86rem;
+            color: #c5c5d4;
+            margin-bottom: 14px;
+        }
+        .gallery-empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 36px 20px;
+            border-radius: 16px;
+            background: rgba(20, 20, 28, 0.72);
+            border: 1px dashed rgba(212, 175, 55, 0.45);
+            color: #e4e4ee;
+        }
+
         /* لمسة خفيفة للبطاقة المميزة بلا ما تغير الطول */
         .featured-ua-card {
             border: 1.5px solid rgba(212, 175, 55, 0.72) !important;
@@ -233,6 +284,66 @@
         .pos-gate-shake {
             animation: posShake3d 0.34s ease;
         }
+
+        /* تحسينات لوحة الكيس المتقدمة */
+        .pos-modal-overlay.active {
+            display: flex !important;
+        }
+        .pos-pro-panel {
+            margin: 14px 0;
+            padding: 14px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(212, 175, 55, 0.28);
+        }
+        .pos-pro-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .pos-pro-input, .pos-pro-select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 9px 11px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(0, 0, 0, 0.35);
+            color: #fff;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.88rem;
+        }
+        .pos-pro-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .pos-mini-btn {
+            padding: 7px 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            background: rgba(212, 175, 55, 0.15);
+            color: #f5da8a;
+            font-weight: 700;
+            font-size: 0.82rem;
+            cursor: pointer;
+        }
+        .pos-mini-btn.danger {
+            border-color: rgba(255, 107, 107, 0.5);
+            background: rgba(255, 107, 107, 0.14);
+            color: #ff9999;
+        }
+        .pos-status-badge {
+            display: inline-block;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 800;
+        }
+        .pos-status-pending { background: rgba(250, 204, 21, 0.18); color: #fde047; }
+        .pos-status-progress { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
+        .pos-status-done { background: rgba(34, 197, 94, 0.2); color: #86efac; }
     </style>
 </head>
 <body>
@@ -309,14 +420,28 @@
     <section id="gallery" class="gallery-section">
         <h2 class="section-title" data-aos="fade-up" data-i18n="section-gallery">أعمالنا</h2>
 
+        <!-- شريط البحث الفوري للزبناء -->
+        <div class="gallery-search-bar" data-aos="fade-up" data-aos-delay="60">
+            <span>🔍</span>
+            <input
+                type="search"
+                id="gallerySearchInput"
+                placeholder="اكتب البياسة لي بغيتي: قفطان، جلابة، معطف، بذلة، هودي..."
+                aria-label="ابحث عن قطعة أو موديل"
+                oninput="applyGalleryFilters()"
+            >
+            <button type="button" class="gallery-search-clear" id="gallerySearchClear" onclick="clearGallerySearch()">مسح</button>
+        </div>
+        <div class="gallery-search-meta" id="gallerySearchMeta"></div>
+
         <div class="filter-tabs" data-aos="fade-up" data-aos-delay="100">
-            <button class="filter-btn active" onclick="filterGallery('all', this)" data-i18n="filter-all">الكل</button>
-            <button class="filter-btn" onclick="filterGallery('coats', this)" data-i18n="filter-coats">المعاطف</button>
-            <button class="filter-btn" onclick="filterGallery('sportswear', this)" data-i18n="filter-sportswear">الملابس الرياضية</button>
-            <button class="filter-btn" onclick="filterGallery('traditional', this)" data-i18n="filter-traditional">الألبسة التقليدية</button>
+            <button class="filter-btn active" data-filter="all" onclick="setGalleryCategory('all', this)" data-i18n="filter-all">الكل</button>
+            <button class="filter-btn" data-filter="coats" onclick="setGalleryCategory('coats', this)" data-i18n="filter-coats">المعاطف</button>
+            <button class="filter-btn" data-filter="sportswear" onclick="setGalleryCategory('sportswear', this)" data-i18n="filter-sportswear">الملابس الرياضية</button>
+            <button class="filter-btn" data-filter="traditional" onclick="setGalleryCategory('traditional', this)" data-i18n="filter-traditional">الألبسة التقليدية</button>
         </div>
 
-        <div class="gallery">
+        <div class="gallery" id="galleryGrid">
 
             <div class="img-card" data-category="coats">
                 <div class="img-wrap"><img src="/images/coat-white.jpeg" alt="معطف أبيض فاخر" loading="lazy"></div>
@@ -863,23 +988,61 @@
             <div class="pos-header">
                 <div class="pos-kicker">MAÎTRE MOHAMED · BACK OFFICE</div>
                 <h2 id="posTitle">لوحة الحسابات <span>(الكيس / POS)</span></h2>
-                <p>متابعة الطلبات والتسبيقات من نفس الموقع</p>
+                <p>متابعة الطلبات، التسبيقات، الباقي، والعمليات اليومية من نفس الموقع</p>
             </div>
             <div class="pos-stats" id="posStats">
                 <div class="pos-stat"><span>إيراد اليوم</span><strong id="posTodayRevenue">0 د.م</strong></div>
                 <div class="pos-stat"><span>إيراد هذا الأسبوع</span><strong id="posWeekRevenue">0 د.م</strong></div>
                 <div class="pos-stat"><span>التسبيقات المعلقة</span><strong id="posPendingDeposits">0 د.م</strong></div>
+                <div class="pos-stat"><span>الباقي المستحق</span><strong id="posRemainingDue">0 د.م</strong></div>
                 <div class="pos-stat"><span>عدد الطلبات</span><strong id="posOrderCount">0</strong></div>
             </div>
-            <div class="pos-toolbar">
-                <div><h3>الطلبات الأخيرة</h3><span id="posLastUpdated">—</span></div>
-                <button class="pos-refresh-btn" type="button" onclick="loadPosOrders()">↻ تحديث البيانات</button>
+
+            <!-- إضافة عملية / طلب سريع في الكيس -->
+            <div class="pos-pro-panel">
+                <strong>➕ إضافة طلب / عملية مباشرة إلى الكيس</strong>
+                <form id="posQuickAddForm" onsubmit="addManualPosOrder(event)">
+                    <div class="pos-pro-grid">
+                        <input type="text" id="posClientInput" class="pos-pro-input" placeholder="اسم الكليان" required>
+                        <input type="text" id="posItemInput" class="pos-pro-input" placeholder="البياسة / الخدمة (مثال: جلابة، ريتوش)" required>
+                        <input type="number" id="posTotalInput" class="pos-pro-input" min="0" step="0.01" placeholder="الثمن الإجمالي (د.م)" required>
+                        <input type="number" id="posDepositInput" class="pos-pro-input" min="0" step="0.01" placeholder="التسبيق المؤدى (د.م)" value="0">
+                        <select id="posStatusInput" class="pos-pro-select">
+                            <option value="pending">قيد الانتظار</option>
+                            <option value="progress">قيد الخياطة</option>
+                            <option value="done">مكتمل / مسلم</option>
+                        </select>
+                    </div>
+                    <div class="pos-pro-actions">
+                        <button type="submit" class="pos-mini-btn">💾 حفظ في الكيس</button>
+                    </div>
+                </form>
             </div>
+
+            <!-- بحث وفلترة وتصدير -->
+            <div class="pos-toolbar">
+                <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+                    <input type="search" id="posSearchInput" class="pos-pro-input" style="width:210px;" placeholder="بحث بكليان أو بياسة..." oninput="renderPosOrders()">
+                    <select id="posStatusFilter" class="pos-pro-select" style="width:150px;" onchange="renderPosOrders()">
+                        <option value="all">كل الحالات</option>
+                        <option value="pending">قيد الانتظار</option>
+                        <option value="progress">قيد الخياطة</option>
+                        <option value="done">مكتمل / مسلم</option>
+                    </select>
+                    <span id="posLastUpdated">—</span>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                    <button class="pos-refresh-btn" type="button" onclick="loadPosOrders()">↻ تحديث</button>
+                    <button class="pos-mini-btn" type="button" onclick="exportPosCsv()">⬇ تصدير CSV</button>
+                    <button class="pos-mini-btn danger" type="button" onclick="clearLocalPosOrders()">🗑 مسح المحلي</button>
+                </div>
+            </div>
+
             <div class="pos-feedback" id="posFeedback" role="status"></div>
             <div class="pos-table-wrap">
                 <table class="pos-table">
                     <thead>
-                        <tr><th>العميل / المنتج</th><th>التفاصيل</th><th>الدفع</th><th>المبالغ</th><th>الحالة</th></tr>
+                        <tr><th>العميل / المنتج</th><th>التفاصيل</th><th>الدفع</th><th>المبالغ / الباقي</th><th>الحالة والتحكم</th></tr>
                     </thead>
                     <tbody id="posOrdersBody">
                         <tr><td colspan="5" class="pos-empty">لا توجد طلبات بعد</td></tr>
@@ -898,9 +1061,95 @@
     <script src="/script.js"></script>
     <script>
         const POS_SECRET_CODE = '2027';
+        const POS_STORAGE_KEY = 'maitre_mohamed_pos_orders_v1';
         let logoTapCount = 0;
         let logoTapTimer = null;
+        let currentGalleryCategory = 'all';
+        let posOrdersCache = [];
 
+        /* ---------------- البحث الفوري + الفلترة في المعرض ---------------- */
+        function normalizeSearchText(str) {
+            return (str || '')
+                .toLowerCase()
+                .replace(/[أإآ]/g, 'ا')
+                .replace(/ة/g, 'ه')
+                .replace(/ى/g, 'ي')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function setGalleryCategory(category, btnEl) {
+            currentGalleryCategory = category || 'all';
+            document.querySelectorAll('.filter-tabs .filter-btn').forEach(b => b.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+            applyGalleryFilters();
+        }
+
+        function clearGallerySearch() {
+            const input = document.getElementById('gallerySearchInput');
+            if (input) {
+                input.value = '';
+                input.focus();
+            }
+            applyGalleryFilters();
+        }
+
+        function applyGalleryFilters() {
+            const input = document.getElementById('gallerySearchInput');
+            const clearBtn = document.getElementById('gallerySearchClear');
+            const meta = document.getElementById('gallerySearchMeta');
+            const grid = document.getElementById('galleryGrid');
+            if (!grid) return;
+
+            const rawQuery = input ? input.value : '';
+            const query = normalizeSearchText(rawQuery);
+            if (clearBtn) clearBtn.style.display = query ? 'inline-block' : 'none';
+
+            const cards = Array.from(grid.querySelectorAll('.img-card'));
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const cat = card.dataset.category || '';
+                const nameEl = card.querySelector('.product-name');
+                const imgEl = card.querySelector('img');
+                const searchable = normalizeSearchText(
+                    `${nameEl ? nameEl.textContent : ''} ${imgEl ? imgEl.alt : ''} ${cat}`
+                );
+
+                const matchesCat = currentGalleryCategory === 'all' || cat === currentGalleryCategory;
+                const matchesQuery = !query || query.split(' ').every(term => searchable.includes(term));
+
+                const show = matchesCat && matchesQuery;
+                card.style.display = show ? '' : 'none';
+                if (show) visibleCount += 1;
+            });
+
+            const existingEmpty = grid.querySelector('.gallery-empty-state');
+            if (existingEmpty) existingEmpty.remove();
+
+            if (visibleCount === 0) {
+                const empty = document.createElement('div');
+                empty.className = 'gallery-empty-state';
+                empty.innerHTML = `
+                    <p style="margin:0 0 12px;font-weight:700;">ما لقيناش بياسة مطابقة لـ "${escapeHtml(rawQuery)}"</p>
+                    <a class="wa-order-btn" style="display:inline-block;max-width:280px;" href="https://wa.me/212695495679?text=${encodeURIComponent('مرحبا، أبحث عن تفصيل خاص: ' + rawQuery)}">اطلبها تفصيل عبر الواتساب</a>
+                `;
+                grid.appendChild(empty);
+            }
+
+            if (meta) {
+                meta.textContent = query
+                    ? `النتائج الظاهرة: ${visibleCount} بياسة`
+                    : `إجمالي المعروض: ${visibleCount} بياسة`;
+            }
+        }
+
+        // ربط زر الفلتر القديم إلا استدعاه script.js
+        window.filterGallery = function(category, btnEl) {
+            setGalleryCategory(category, btnEl);
+        };
+
+        /* ---------------- بوابة الكيس السرية ---------------- */
         (function initSecretLogoTrigger() {
             const logoEl = document.getElementById('secretLogoTrigger');
             if (!logoEl) return;
@@ -949,18 +1198,12 @@
 
             if (code === POS_SECRET_CODE) {
                 closePosGate();
-                if (typeof togglePosDashboard === 'function') {
-                    togglePosDashboard();
-                } else {
-                    const dash = document.getElementById('posDashboard');
-                    if (dash) {
-                        dash.classList.add('active');
-                        dash.setAttribute('aria-hidden', 'false');
-                    }
+                const dash = document.getElementById('posDashboard');
+                if (dash) {
+                    dash.classList.add('active');
+                    dash.setAttribute('aria-hidden', 'false');
                 }
-                if (typeof loadPosOrders === 'function') {
-                    try { loadPosOrders(); } catch (_) {}
-                }
+                loadPosOrders();
             } else {
                 if (err) err.textContent = 'الكود غير صحيح';
                 if (card) {
@@ -990,6 +1233,264 @@
             });
         })();
 
+        /* ---------------- الكيس المتقدم (POS) ---------------- */
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
+        }
+
+        function readLocalPosOrders() {
+            try {
+                const raw = localStorage.getItem(POS_STORAGE_KEY);
+                const parsed = JSON.parse(raw || '[]');
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (_) {
+                return [];
+            }
+        }
+
+        function saveLocalPosOrders(list) {
+            try {
+                localStorage.setItem(POS_STORAGE_KEY, JSON.stringify(list));
+            } catch (_) {}
+        }
+
+        async function loadPosOrders() {
+            const feedback = document.getElementById('posFeedback');
+            const localOrders = readLocalPosOrders();
+            posOrdersCache = [...localOrders];
+
+            // محاولة جلب طلبات من السيرفر إن وجد API، ودمجها بدون تكرار
+            try {
+                const res = await fetch('/api/orders', { cache: 'no-store' });
+                if (res.ok) {
+                    const data = await res.json();
+                    const remote = Array.isArray(data) ? data : (data.orders || []);
+                    const ids = new Set(posOrdersCache.map(o => String(o.id)));
+                    remote.forEach(item => {
+                        const key = String(item.id || `${item.clientName}-${item.createdAt}`);
+                        if (!ids.has(key)) {
+                            ids.add(key);
+                            posOrdersCache.push({
+                                id: key,
+                                clientName: item.clientName || item.client || 'عميل',
+                                phone: item.phone || '',
+                                productName: item.productName || item.product || 'طلب تفصيل',
+                                delivery: item.delivery || 'الورشة',
+                                paymentMethod: item.paymentMethod || 'نقدي / تسبيق',
+                                total: Number(item.total || item.estimatedTotal || 0),
+                                deposit: Number(item.deposit || item.depositAmount || 0),
+                                status: item.status || 'pending',
+                                createdAt: item.createdAt || new Date().toISOString()
+                            });
+                        }
+                    });
+                    if (feedback) feedback.textContent = 'تمت المزامنة مع السيرفر + التخزين المحلي';
+                } else if (feedback) {
+                    feedback.textContent = 'يعمل بوضع التخزين المحلي (Local POS)';
+                }
+            } catch (_) {
+                if (feedback) feedback.textContent = 'يعمل بوضع التخزين المحلي (Local POS)';
+            }
+
+            const updated = document.getElementById('posLastUpdated');
+            if (updated) {
+                updated.textContent = 'آخر تحديث: ' + new Date().toLocaleTimeString('ar-MA', { hour: '2-digit', minute: '2-digit' });
+            }
+            renderPosOrders();
+        }
+
+        function addManualPosOrder(e) {
+            e.preventDefault();
+            const clientName = document.getElementById('posClientInput').value.trim();
+            const productName = document.getElementById('posItemInput').value.trim();
+            const total = Math.max(0, Number(document.getElementById('posTotalInput').value || 0));
+            const deposit = Math.max(0, Number(document.getElementById('posDepositInput').value || 0));
+            const status = document.getElementById('posStatusInput').value || 'pending';
+
+            if (!clientName || !productName) return;
+
+            const order = {
+                id: 'POS-' + Date.now().toString().slice(-6),
+                clientName,
+                phone: '',
+                productName,
+                delivery: 'الورشة',
+                paymentMethod: deposit > 0 ? 'تسبيق / كيس' : 'عند الاستلام',
+                total,
+                deposit,
+                status,
+                createdAt: new Date().toISOString()
+            };
+
+            const localOrders = readLocalPosOrders();
+            localOrders.unshift(order);
+            saveLocalPosOrders(localOrders);
+
+            document.getElementById('posQuickAddForm').reset();
+            document.getElementById('posDepositInput').value = '0';
+            loadPosOrders();
+        }
+
+        function updatePosOrderStatus(orderId, newStatus) {
+            const localOrders = readLocalPosOrders().map(o =>
+                String(o.id) === String(orderId) ? { ...o, status: newStatus } : o
+            );
+            saveLocalPosOrders(localOrders);
+            loadPosOrders();
+        }
+
+        function markPosOrderPaid(orderId) {
+            const localOrders = readLocalPosOrders().map(o => {
+                if (String(o.id) !== String(orderId)) return o;
+                const total = Number(o.total || 0);
+                return { ...o, deposit: total, status: 'done' };
+            });
+            saveLocalPosOrders(localOrders);
+            loadPosOrders();
+        }
+
+        function deletePosOrder(orderId) {
+            const localOrders = readLocalPosOrders().filter(o => String(o.id) !== String(orderId));
+            saveLocalPosOrders(localOrders);
+            loadPosOrders();
+        }
+
+        function clearLocalPosOrders() {
+            localStorage.removeItem(POS_STORAGE_KEY);
+            loadPosOrders();
+        }
+
+        function printPosReceipt(orderId) {
+            const order = posOrdersCache.find(o => String(o.id) === String(orderId));
+            if (!order) return;
+            const total = Number(order.total || 0);
+            const deposit = Number(order.deposit || 0);
+            const remaining = Math.max(0, total - deposit);
+
+            const w = window.open('', '_blank', 'width=380,height=560');
+            if (!w) return;
+            w.document.write(`
+                <html dir="rtl" lang="ar"><head><title>وصل ${escapeHtml(order.id)}</title>
+                <style>body{font-family:'Tajawal',sans-serif;padding:20px;color:#111;}h2{margin:0 0 6px;}hr{border:none;border-top:1px dashed #666;margin:12px 0;}</style>
+                </head><body>
+                <h2>Maître Mohamed</h2>
+                <div>Couture et Retouche · طنجة</div>
+                <hr>
+                <div><strong>رقم الوصل:</strong> ${escapeHtml(order.id)}</div>
+                <div><strong>العميل:</strong> ${escapeHtml(order.clientName)}</div>
+                <div><strong>البياسة:</strong> ${escapeHtml(order.productName)}</div>
+                <div><strong>التاريخ:</strong> ${new Date(order.createdAt).toLocaleString('ar-MA')}</div>
+                <hr>
+                <div><strong>الإجمالي:</strong> ${total.toFixed(2)} د.م</div>
+                <div><strong>التسبيق / المؤدى:</strong> ${deposit.toFixed(2)} د.م</div>
+                <div><strong>الباقي:</strong> ${remaining.toFixed(2)} د.م</div>
+                <hr>
+                <div style="text-align:center;font-size:13px;">شكراً لثقتكم</div>
+                <script>window.print();<\/script>
+                </body></html>
+            `);
+            w.document.close();
+        }
+
+        function exportPosCsv() {
+            const headers = ['ID', 'Client', 'Product', 'Total', 'Deposit', 'Remaining', 'Status', 'Date'];
+            const rows = posOrdersCache.map(o => {
+                const total = Number(o.total || 0);
+                const deposit = Number(o.deposit || 0);
+                const rem = Math.max(0, total - deposit);
+                return [o.id, o.clientName, o.productName, total, deposit, rem, o.status, o.createdAt]
+                    .map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',');
+            });
+            const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `pos-orders-${new Date().toISOString().slice(0, 10)}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function renderPosOrders() {
+            const q = normalizeSearchText(document.getElementById('posSearchInput')?.value || '');
+            const statusFilter = document.getElementById('posStatusFilter')?.value || 'all';
+            const tbody = document.getElementById('posOrdersBody');
+
+            const now = new Date();
+            const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+            const startOfWeek = startOfDay - 6 * 86400000;
+
+            let todayRev = 0, weekRev = 0, pendingDeposits = 0, remainingDue = 0;
+
+            posOrdersCache.forEach(o => {
+                const total = Number(o.total || 0);
+                const deposit = Number(o.deposit || 0);
+                const ts = new Date(o.createdAt || Date.now()).getTime();
+                if (ts >= startOfDay) todayRev += deposit;
+                if (ts >= startOfWeek) weekRev += deposit;
+                if (o.status !== 'done') pendingDeposits += deposit;
+                remainingDue += Math.max(0, total - deposit);
+            });
+
+            document.getElementById('posTodayRevenue').textContent = `${todayRev.toFixed(0)} د.م`;
+            document.getElementById('posWeekRevenue').textContent = `${weekRev.toFixed(0)} د.م`;
+            document.getElementById('posPendingDeposits').textContent = `${pendingDeposits.toFixed(0)} د.م`;
+            document.getElementById('posRemainingDue').textContent = `${remainingDue.toFixed(0)} د.م`;
+            document.getElementById('posOrderCount').textContent = String(posOrdersCache.length);
+
+            const filtered = posOrdersCache.filter(o => {
+                const matchStatus = statusFilter === 'all' || o.status === statusFilter;
+                const hay = normalizeSearchText(`${o.id} ${o.clientName} ${o.productName} ${o.phone}`);
+                const matchQ = !q || q.split(' ').every(t => hay.includes(t));
+                return matchStatus && matchQ;
+            });
+
+            if (!tbody) return;
+            if (!filtered.length) {
+                tbody.innerHTML = '<tr><td colspan="5" class="pos-empty">لا توجد طلبات مطابقة</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(o => {
+                const total = Number(o.total || 0);
+                const deposit = Number(o.deposit || 0);
+                const rem = Math.max(0, total - deposit);
+                const badgeClass = o.status === 'done'
+                    ? 'pos-status-done'
+                    : (o.status === 'progress' ? 'pos-status-progress' : 'pos-status-pending');
+                const badgeText = o.status === 'done'
+                    ? 'مكتمل'
+                    : (o.status === 'progress' ? 'قيد الخياطة' : 'قيد الانتظار');
+
+                return `
+                    <tr>
+                        <td><strong>${escapeHtml(o.clientName)}</strong><br><small>${escapeHtml(o.productName)}</small></td>
+                        <td><small>${escapeHtml(o.id)}</small><br><small>${escapeHtml(o.delivery || 'الورشة')}</small></td>
+                        <td><small>${escapeHtml(o.paymentMethod || 'كيس')}</small></td>
+                        <td>
+                            <strong>${total.toFixed(0)} د.م</strong><br>
+                            <small>مؤدى: ${deposit.toFixed(0)} | باقي: ${rem.toFixed(0)}</small>
+                        </td>
+                        <td>
+                            <span class="pos-status-badge ${badgeClass}">${badgeText}</span>
+                            <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;">
+                                <select class="pos-pro-select" style="width:auto;padding:4px 6px;font-size:0.75rem;" onchange="updatePosOrderStatus('${escapeHtml(o.id)}', this.value)">
+                                    <option value="pending" ${o.status === 'pending' ? 'selected' : ''}>انتظار</option>
+                                    <option value="progress" ${o.status === 'progress' ? 'selected' : ''}>خياطة</option>
+                                    <option value="done" ${o.status === 'done' ? 'selected' : ''}>مكتمل</option>
+                                </select>
+                                <button type="button" class="pos-mini-btn" onclick="markPosOrderPaid('${escapeHtml(o.id)}')">✔ خالص</button>
+                                <button type="button" class="pos-mini-btn" onclick="printPosReceipt('${escapeHtml(o.id)}')">🖨 وصل</button>
+                                <button type="button" class="pos-mini-btn danger" onclick="deletePosOrder('${escapeHtml(o.id)}')">✕</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
         function selectUaColor(btn) {
             const card = document.getElementById('uaWinterSetCard');
             const img = document.getElementById('uaWinterSetImg');
@@ -1009,6 +1510,10 @@
             const text = `مرحبا، أريد الاستفسار عن هذا المنتج: طقم الشتاء الرياضي المتكامل (3 في 1) Under Armour - اللون: ${color}`;
             waBtn.href = `https://wa.me/212695495679?text=${encodeURIComponent(text)}`;
         }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            applyGalleryFilters();
+        });
     </script>
 </body>
 </html>
