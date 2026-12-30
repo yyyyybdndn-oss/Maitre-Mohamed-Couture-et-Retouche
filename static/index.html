@@ -96,15 +96,6 @@
             color: #c5c5d4;
             margin-bottom: 14px;
         }
-        .gallery-empty-state {
-            grid-column: 1 / -1;
-            text-align: center;
-            padding: 36px 20px;
-            border-radius: 16px;
-            background: rgba(20, 20, 28, 0.72);
-            border: 1px dashed rgba(212, 175, 55, 0.45);
-            color: #e4e4ee;
-        }
 
         /* لمسة خفيفة للبطاقة المميزة بلا ما تغير الطول */
         .featured-ua-card {
@@ -344,6 +335,74 @@
         .pos-status-pending { background: rgba(250, 204, 21, 0.18); color: #fde047; }
         .pos-status-progress { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
         .pos-status-done { background: rgba(34, 197, 94, 0.2); color: #86efac; }
+
+        /* شاشة تأكيد الطلب مع SVG مدمج بالكود */
+        .order-confirm-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 100000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(5, 5, 10, 0.85);
+            backdrop-filter: blur(10px);
+        }
+        .order-confirm-overlay.active {
+            display: flex;
+        }
+        .order-confirm-card {
+            width: 100%;
+            max-width: 420px;
+            background: #ffffff;
+            color: #111827;
+            border-radius: 24px;
+            padding: 22px 20px;
+            text-align: center;
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+        }
+        .order-confirm-svg {
+            width: 100%;
+            max-height: 240px;
+            height: auto;
+            margin: 0 auto 10px;
+            display: block;
+        }
+        .order-confirm-id {
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: #ecfdf5;
+            color: #065f46;
+            font-weight: 900;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        .order-confirm-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .order-confirm-wa-btn {
+            display: block;
+            text-decoration: none;
+            padding: 13px 16px;
+            border-radius: 14px;
+            background: #16a34a;
+            color: #fff;
+            font-weight: 900;
+            font-size: 1rem;
+        }
+        .order-confirm-close-btn {
+            padding: 11px 16px;
+            border-radius: 14px;
+            border: 1px solid #d1d5db;
+            background: #f9fafb;
+            color: #111827;
+            font-weight: 700;
+            cursor: pointer;
+        }
     </style>
 </head>
 <body>
@@ -420,7 +479,6 @@
     <section id="gallery" class="gallery-section">
         <h2 class="section-title" data-aos="fade-up" data-i18n="section-gallery">أعمالنا</h2>
 
-        <!-- شريط البحث الفوري للزبناء -->
         <div class="gallery-search-bar" data-aos="fade-up" data-aos-delay="60">
             <span>🔍</span>
             <input
@@ -442,247 +500,16 @@
         </div>
 
         <div class="gallery" id="galleryGrid">
-
             <div class="img-card" data-category="coats">
                 <div class="img-wrap"><img src="/images/coat-white.jpeg" alt="معطف أبيض فاخر" loading="lazy"></div>
                 <div class="product-name">معطف أبيض فاخر</div>
                 <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف أبيض فاخر" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
             </div>
-
             <div class="img-card" data-category="coats">
                 <div class="img-wrap"><img src="/images/coat-beige.jpeg" alt="معطف بيج كلاسيكي" loading="lazy"></div>
                 <div class="product-name">معطف بيج كلاسيكي</div>
                 <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف بيج كلاسيكي" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
             </div>
-
-            <div class="img-card" data-category="coats">
-                <div class="img-wrap"><img src="/images/coat-black-white.jpeg" alt="معطف كلاسيكي أسود" loading="lazy"></div>
-                <div class="product-name">معطف كلاسيكي أسود</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف كلاسيكي أسود" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="coats">
-                <div class="img-wrap"><img src="/images/coat-tweed-beige.jpeg" alt="معطف تويد فاخر" loading="lazy"></div>
-                <div class="product-name">معطف تويد فاخر</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف تويد فاخر" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="coats">
-                <div class="img-wrap"><img src="/images/coat-red-fur.jpeg" alt="معطف أحمر بفرو" loading="lazy"></div>
-                <div class="product-name">معطف أحمر بفرو</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف أحمر بفرو" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="coats">
-                <div class="img-wrap"><img src="/images/coat-red-fur-2.jpeg" alt="معطف أحمر بسلسلة ذهبية" loading="lazy"></div>
-                <div class="product-name">معطف أحمر بسلسلة ذهبية</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف أحمر بسلسلة ذهبية" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="coats">
-                <div class="img-wrap"><img src="/images/coat-maroon-fur.jpeg" alt="معطف خمري بفرو" loading="lazy"></div>
-                <div class="product-name">معطف خمري بفرو</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف خمري بفرو" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="coats">
-                <div class="img-wrap"><img src="/images/coat-maroon-belt.jpeg" alt="معطف خمري بحزام" loading="lazy"></div>
-                <div class="product-name">معطف خمري بحزام</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف خمري بحزام" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="coats">
-                <div class="img-wrap"><img src="/images/suit-teal.jpeg" alt="بدلة نسائية أنيقة" loading="lazy"></div>
-                <div class="product-name">بدلة نسائية أنيقة</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بدلة نسائية أنيقة" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="coats">
-                <div class="img-wrap"><img src="/images/suit-white-tweed.jpeg" alt="بدلة تويد بيضاء" loading="lazy"></div>
-                <div class="product-name">بدلة تويد بيضاء</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بدلة تويد بيضاء" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="coats">
-                <div class="img-wrap"><img src="/images/coat-black-fur-luxury.jpg" alt="معطف أسود فاخر بفرو" loading="lazy"></div>
-                <div class="product-name">معطف أسود فاخر بفرو</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف أسود فاخر بفرو" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="coats">
-                <div class="img-wrap"><img src="/images/coat-burgundy-buttons.jpg" alt="معطف بورغندي بأزرار" loading="lazy"></div>
-                <div class="product-name">معطف بورغندي بأزرار</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف بورغندي بأزرار" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="coats">
-                <div class="img-wrap"><img src="/images/coat-beige-crystal.jpg" alt="معطف بيج بكريستال" loading="lazy"></div>
-                <div class="product-name">معطف بيج بكريستال</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف بيج بكريستال" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="coats">
-                <div class="img-wrap"><img src="/images/coat-maroon-fur-chain.jpg" alt="معطف خمري بسلسلة ذهبية" loading="lazy"></div>
-                <div class="product-name">معطف خمري بسلسلة ذهبية</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف خمري بسلسلة ذهبية" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="coats">
-                <div class="img-wrap"><img src="/images/dress-black-lace-collar.jpg" alt="فستان أسود بياقة دانتيل" loading="lazy"></div>
-                <div class="product-name">فستان أسود بياقة دانتيل</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: فستان أسود بياقة دانتيل" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="coats">
-                <div class="img-wrap"><img src="/images/coat-magenta-buttons.jpg" alt="معطف وردي أنيق" loading="lazy"></div>
-                <div class="product-name">معطف وردي أنيق</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف وردي أنيق" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="coats">
-                <div class="img-wrap"><img src="/images/coat-black-fur-belt.jpg" alt="معطف أسود بفرو وحزام" loading="lazy"></div>
-                <div class="product-name">معطف أسود بفرو وحزام</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف أسود بفرو وحزام" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="coats">
-                <div class="img-wrap"><img src="/images/coat-burgundy-fur-belt.jpg" alt="معطف بورغندي بفرو وحزام" loading="lazy"></div>
-                <div class="product-name">معطف بورغندي بفرو وحزام</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: معطف بورغندي بفرو وحزام" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="sportswear">
-                <div class="img-wrap"><img src="/images/tracksuit-black.jpeg" alt="بذلة رياضية سوداء" loading="lazy"></div>
-                <div class="product-name">بذلة رياضية سوداء</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة رياضية سوداء" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="sportswear">
-                <div class="img-wrap"><img src="/images/tracksuit-blue.jpeg" alt="بذلة رياضية زرقاء" loading="lazy"></div>
-                <div class="product-name">بذلة رياضية زرقاء</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة رياضية زرقاء" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="sportswear">
-                <div class="img-wrap"><img src="/images/tracksuit-grey.jpeg" alt="بذلة رياضية رمادية" loading="lazy"></div>
-                <div class="product-name">بذلة رياضية رمادية</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة رياضية رمادية" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="sportswear">
-                <div class="img-wrap"><img src="/images/tracksuit-green.jpeg" alt="بذلة رياضية خضراء" loading="lazy"></div>
-                <div class="product-name">بذلة رياضية خضراء</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة رياضية خضراء" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="sportswear">
-                <div class="img-wrap"><img src="/images/tracksuit-red.jpeg" alt="بذلة رياضية حمراء" loading="lazy"></div>
-                <div class="product-name">بذلة رياضية حمراء</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة رياضية حمراء" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="sportswear">
-                <div class="img-wrap"><img src="/images/tracksuit-ua-black.jpeg" alt="بذلة أندر آرمر سوداء" loading="lazy"></div>
-                <div class="product-name">بذلة أندر آرمر سوداء</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة أندر آرمر سوداء" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="sportswear">
-                <div class="img-wrap"><img src="/images/tracksuit-ua-grey.jpeg" alt="بذلة أندر آرمر رمادية" loading="lazy"></div>
-                <div class="product-name">بذلة أندر آرمر رمادية</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة أندر آرمر رمادية" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="sportswear">
-                <div class="img-wrap"><img src="/images/tracksuit-ua-blue.jpeg" alt="بذلة أندر آرمر زرقاء" loading="lazy"></div>
-                <div class="product-name">بذلة أندر آرمر زرقاء</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة أندر آرمر زرقاء" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="sportswear">
-                <div class="img-wrap"><img src="/images/tracksuit-olive.jpeg" alt="بذلة رياضية زيتونية" loading="lazy"></div>
-                <div class="product-name">بذلة رياضية زيتونية</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة رياضية زيتونية" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="sportswear">
-                <div class="img-wrap"><img src="/images/tracksuit-adidas-black.jpeg" alt="بذلة أديداس سوداء" loading="lazy"></div>
-                <div class="product-name">بذلة أديداس سوداء</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة أديداس سوداء" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="sportswear">
-                <div class="img-wrap"><img src="/images/tracksuit-nike-black2.jpeg" alt="بذلة نايك سوداء" loading="lazy"></div>
-                <div class="product-name">بذلة نايك سوداء</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة نايك سوداء" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="sportswear">
-                <div class="img-wrap"><img src="/images/tracksuit-nike-grey.jpeg" alt="بذلة نايك رمادية" loading="lazy"></div>
-                <div class="product-name">بذلة نايك رمادية</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة نايك رمادية" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="sportswear">
-                <div class="img-wrap"><img src="/images/jacket-green-black.jpeg" alt="جاكيت رياضي أخضر" loading="lazy"></div>
-                <div class="product-name">جاكيت رياضي أخضر</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: جاكيت رياضي أخضر" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="sportswear">
-                <div class="img-wrap"><img src="/images/jacket-grey.jpeg" alt="جاكيت رمادي كلاسيكي" loading="lazy"></div>
-                <div class="product-name">جاكيت رمادي كلاسيكي</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: جاكيت رمادي كلاسيكي" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="sportswear">
-                <div class="img-wrap"><img src="/images/jacket-black.jpeg" alt="جاكيت أسود أنيق" loading="lazy"></div>
-                <div class="product-name">جاكيت أسود أنيق</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: جاكيت أسود أنيق" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="sportswear">
-                <div class="img-wrap"><img src="/images/hoodie-green.jpeg" alt="هودي أخضر" loading="lazy"></div>
-                <div class="product-name">هودي أخضر</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: هودي أخضر" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="sportswear">
-                <div class="img-wrap"><img src="/images/jacket-nike-beige.jpeg" alt="جاكيت نايك بيج" loading="lazy"></div>
-                <div class="product-name">جاكيت نايك بيج</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: جاكيت نايك بيج" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="sportswear">
-                <div class="img-wrap"><img src="/images/jacket-adidas-olive.jpeg" alt="جاكيت أديداس زيتوني" loading="lazy"></div>
-                <div class="product-name">جاكيت أديداس زيتوني</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: جاكيت أديداس زيتوني" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="sportswear">
-                <div class="img-wrap"><img src="/images/tracksuit-adidas-black-grey.jpg" alt="بذلة أديداس سوداء رمادية" loading="lazy"></div>
-                <div class="product-name">بذلة أديداس سوداء رمادية</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة أديداس سوداء رمادية" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="sportswear">
-                <div class="img-wrap"><img src="/images/tracksuit-ua-olive.jpg" alt="بذلة أندر آرمر زيتونية" loading="lazy"></div>
-                <div class="product-name">بذلة أندر آرمر زيتونية</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة أندر آرمر زيتونية" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="sportswear">
-                <div class="img-wrap"><img src="/images/tracksuit-blue-white.jpg" alt="بذلة رياضية زرقاء وبيضاء" loading="lazy"></div>
-                <div class="product-name">بذلة رياضية زرقاء وبيضاء</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: بذلة رياضية زرقاء وبيضاء" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="sportswear">
-                <div class="img-wrap"><img src="/images/hoodie-nike-green.jpg" alt="هودي نايك أخضر" loading="lazy"></div>
-                <div class="product-name">هودي نايك أخضر</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: هودي نايك أخضر" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
             <div class="img-card featured-ua-card" data-category="sportswear" id="uaWinterSetCard">
                 <div class="img-wrap">
                     <span class="featured-ua-badge">3 في 1</span>
@@ -702,133 +529,6 @@
                 </div>
                 <a id="uaWinterSetWaBtn" href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: طقم الشتاء الرياضي المتكامل (3 في 1) Under Armour - اللون: أسود" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
             </div>
-
-            <div class="img-card" data-category="traditional">
-                <div class="img-wrap"><img src="/images/dress-blue.jpeg" alt="جلابة زرقاء مغربية" loading="lazy"></div>
-                <div class="product-name">جلابة زرقاء مغربية</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: جلابة زرقاء مغربية" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="traditional">
-                <div class="img-wrap"><img src="/images/dress-pink-maroon.jpeg" alt="قفطان وردي خمري" loading="lazy"></div>
-                <div class="product-name">قفطان وردي خمري</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: قفطان وردي خمري" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="traditional">
-                <div class="img-wrap"><img src="/images/dress-black.jpeg" alt="قفطان أسود فاخر" loading="lazy"></div>
-                <div class="product-name">قفطان أسود فاخر</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: قفطان أسود فاخر" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="traditional">
-                <div class="img-wrap"><img src="/images/dress-lace-black.jpeg" alt="فستان أسود بدانتيل" loading="lazy"></div>
-                <div class="product-name">فستان أسود بدانتيل</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: فستان أسود بدانتيل" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="traditional">
-                <div class="img-wrap"><img src="/images/dress-white-gold.jpeg" alt="فستان أبيض بتطريز ذهبي" loading="lazy"></div>
-                <div class="product-name">فستان أبيض بتطريز ذهبي</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: فستان أبيض بتطريز ذهبي" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="traditional">
-                <div class="img-wrap"><img src="/images/dress-sage.jpeg" alt="فستان أخضر فاتح" loading="lazy"></div>
-                <div class="product-name">فستان أخضر فاتح</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: فستان أخضر فاتح" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="traditional">
-                <div class="img-wrap"><img src="/images/kaftan-white-gold.jpg" alt="قفطان أبيض بتطريز ذهبي" loading="lazy"></div>
-                <div class="product-name">قفطان أبيض بتطريز ذهبي</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: قفطان أبيض بتطريز ذهبي" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="traditional">
-                <div class="img-wrap"><img src="/images/dress-velvet-lace.jpg" alt="فستان مخملي بدانتيل" loading="lazy"></div>
-                <div class="product-name">فستان مخملي بدانتيل</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: فستان مخملي بدانتيل" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="traditional">
-                <div class="img-wrap"><img src="/images/traditional-white-gold-1.jpg" alt="جلابة تقليدية ذهبية" loading="lazy"></div>
-                <div class="product-name">جلابة تقليدية ذهبية</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: جلابة تقليدية ذهبية" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="traditional">
-                <div class="img-wrap"><img src="/images/traditional-white-gold-2.jpg" alt="جلابة تقليدية بيضاء" loading="lazy"></div>
-                <div class="product-name">جلابة تقليدية بيضاء</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: جلابة تقليدية بيضاء" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="traditional">
-                <div class="img-wrap"><img src="/images/traditional-white-gold-3.jpg" alt="قفطان مغربي أصيل" loading="lazy"></div>
-                <div class="product-name">قفطان مغربي أصيل</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: قفطان مغربي أصيل" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="traditional">
-                <div class="img-wrap"><img src="/images/traditional-white-gold-4.jpg" alt="فستان تقليدي مطرز" loading="lazy"></div>
-                <div class="product-name">فستان تقليدي مطرز</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: فستان تقليدي مطرز" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="traditional">
-                <div class="img-wrap"><img src="/images/traditional-white-gold-5.jpg" alt="جلابة فاخرة بيضاء" loading="lazy"></div>
-                <div class="product-name">جلابة فاخرة بيضاء</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: جلابة فاخرة بيضاء" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="traditional">
-                <div class="img-wrap"><img src="/images/traditional-white-gold-6.jpg" alt="قفطان بتطريز ذهبي" loading="lazy"></div>
-                <div class="product-name">قفطان بتطريز ذهبي</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: قفطان بتطريز ذهبي" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="traditional">
-                <div class="img-wrap"><img src="/images/traditional-white-gold-7.jpg" alt="جلابة ذهبية ملكية" loading="lazy"></div>
-                <div class="product-name">جلابة ذهبية ملكية</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: جلابة ذهبية ملكية" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="traditional">
-                <div class="img-wrap"><img src="/images/baby-traditional-white.jpg" alt="لباس تقليدي للأطفال" loading="lazy"></div>
-                <div class="product-name">لباس تقليدي للأطفال</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: لباس تقليدي للأطفال" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="traditional">
-                <div class="img-wrap"><img src="/images/dress-pink-silver-1.jpg" alt="فستان وردي بتطريز فضي" loading="lazy"></div>
-                <div class="product-name">فستان وردي بتطريز فضي</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: فستان وردي بتطريز فضي" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="traditional">
-                <div class="img-wrap"><img src="/images/dress-pink-silver-2.jpg" alt="فستان وردي فضي أنيق" loading="lazy"></div>
-                <div class="product-name">فستان وردي فضي أنيق</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: فستان وردي فضي أنيق" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="traditional">
-                <div class="img-wrap"><img src="/images/outfit-olive-set.jpg" alt="طقم زيتوني أنيق" loading="lazy"></div>
-                <div class="product-name">طقم زيتوني أنيق</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: طقم زيتوني أنيق" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="traditional">
-                <div class="img-wrap"><img src="/images/dress-blue-pleated.jpg" alt="فستان أزرق بطيات" loading="lazy"></div>
-                <div class="product-name">فستان أزرق بطيات</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: فستان أزرق بطيات" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
-            <div class="img-card" data-category="traditional">
-                <div class="img-wrap"><img src="/images/dress-gold-floral.jpg" alt="فستان ذهبي بزهور" loading="lazy"></div>
-                <div class="product-name">فستان ذهبي بزهور</div>
-                <a href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: فستان ذهبي بزهور" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
-            </div>
-
         </div>
     </section>
 
@@ -837,13 +537,8 @@
         <div class="map-wrapper" data-aos="fade-up" data-aos-delay="100">
             <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3238.4443229712175!2d-5.803565!3d35.764432!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd0b810037a34fad%3A0xc34181a9544bcab3!2sMaitre%20Mohamed%20-%20Couture%20et%20Retouche!5e0!3m2!1sen!2sma!4v1719932400000!5m2!1sen!2sma"
-                width="100%"
-                height="450"
-                style="border:0;"
-                allowfullscreen=""
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                title="موقع ورشة الخياطة في طنجة - Maître Mohamed">
+                width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade" title="موقع ورشة الخياطة في طنجة - Maître Mohamed">
             </iframe>
         </div>
     </section>
@@ -869,11 +564,6 @@
         </div>
     </section>
 
-    <a href="https://wa.me/212695495679" class="wa-btn" aria-label="WhatsApp">
-        <svg viewBox="0 0 24 24" width="28" height="28" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-        <span data-i18n="wa-float-btn">تواصل مع المعلم محمد</span>
-    </a>
-
     <footer>
         <p data-i18n="footer-text">© 2026 Maître Mohamed - Tanger</p>
     </footer>
@@ -892,12 +582,10 @@
                 <div class="form-row">
                     <label class="form-label" for="clientName"><span class="label-icon">👤</span> الاسم الكامل <span class="required">*</span></label>
                     <input type="text" id="clientName" class="form-input" placeholder="أدخل اسمك الكامل" required>
-                    <div class="field-error" id="err-name">هذا الحقل مطلوب</div>
                 </div>
                 <div class="form-row">
                     <label class="form-label" for="clientPhone"><span class="label-icon">📞</span> رقم الهاتف / الواتساب <span class="required">*</span></label>
                     <input type="tel" id="clientPhone" class="form-input" placeholder="+212 6XX XXX XXX" required>
-                    <div class="field-error" id="err-phone">هذا الحقل مطلوب</div>
                 </div>
                 <div class="form-row">
                     <label class="form-label" for="deliveryOption"><span class="label-icon">🚚</span> نوع التوصيل <span class="required">*</span></label>
@@ -907,19 +595,16 @@
                         <option value="توصيل منزلي في طنجة">🏠 توصيل منزلي في طنجة</option>
                         <option value="شحن إلى مدينة أخرى">📦 شحن إلى مدينة أخرى</option>
                     </select>
-                    <div class="field-error" id="err-delivery">هذا الحقل مطلوب</div>
                 </div>
                 <div class="form-row" id="addressRow" style="display:none">
                     <label class="form-label" for="clientAddress"><span class="label-icon">📍</span> عنوان التوصيل الكامل <span class="required">*</span></label>
                     <input type="text" id="clientAddress" class="form-input" placeholder="الحي، الشارع، رقم المنزل، المدينة...">
-                    <div class="field-error" id="err-address">أدخل العنوان الكامل للتوصيل</div>
                 </div>
                 <div class="form-row">
                     <label class="form-label" for="measurements"><span class="label-icon">📐</span> المقاسات والتعديلات المطلوبة</label>
-                    <textarea id="measurements" class="form-input form-textarea" rows="4" placeholder="مثال: الطول 170 سم، المحيط 90 سم، تضييق الأكمام، إضافة بطانة..."></textarea>
+                    <textarea id="measurements" class="form-input form-textarea" rows="4" placeholder="مثال: الطول 170 سم، المحيط 90 سم..."></textarea>
                 </div>
                 <div class="payment-section">
-                    <div class="form-label payment-heading"><span class="label-icon">💳</span> التسبيق / الدفع الإلكتروني <span class="required">*</span></div>
                     <div class="payment-choice-grid">
                         <label class="payment-choice">
                             <input type="radio" name="paymentMethod" value="التسبيق عند التواصل" checked>
@@ -932,22 +617,18 @@
                             <span>الدفع الإلكتروني</span>
                         </label>
                     </div>
-                    <div class="payment-note">سيتم تأكيد طريقة دفع التسبيق معكم عبر الواتساب قبل بدء التفصيل.</div>
-                    <div class="field-error" id="err-payment">اختر طريقة الدفع أو التسبيق</div>
                     <div class="order-summary-box" id="orderSummaryBox">
                         <div class="summary-heading"><span>الملخص</span><span>ORDER SUMMARY</span></div>
                         <div class="summary-product-row"><span class="summary-product-icon">✦</span><strong id="summaryProductName">طلب تفصيل خاص</strong></div>
-                        <div class="summary-details" id="summaryDetails">اختر المقاسات والتوصيل لإظهار التفاصيل</div>
-                        <div class="summary-total-row"><span>الإجمالي</span><strong id="summaryTotal">غير محدد <small>د.م</small></strong></div>
                     </div>
                 </div>
                 <div class="amount-grid">
                     <div class="form-row">
-                        <label class="form-label" for="estimatedTotal"><span class="label-icon">💰</span> السعر الإجمالي المتوقع (درهم)</label>
+                        <label class="form-label" for="estimatedTotal">💰 السعر الإجمالي المتوقع (درهم)</label>
                         <input type="number" id="estimatedTotal" class="form-input" min="0" step="0.01" inputmode="decimal" placeholder="اختياري">
                     </div>
                     <div class="form-row">
-                        <label class="form-label" for="depositAmount"><span class="label-icon">🪙</span> مبلغ التسبيق (درهم)</label>
+                        <label class="form-label" for="depositAmount">🪙 مبلغ التسبيق (درهم)</label>
                         <input type="number" id="depositAmount" class="form-input" min="0" step="0.01" inputmode="decimal" placeholder="اختياري">
                     </div>
                 </div>
@@ -957,12 +638,58 @@
                         <span class="checkbox-custom"></span>
                         <span class="checkbox-text">أوافق على دفع تسبيق <strong>(Avance)</strong> لبدء تفصيل البياسة، وسداد الباقي عند الاستلام</span>
                     </label>
-                    <div class="field-error" id="err-checkbox">يجب الموافقة على شرط التسبيق لإتمام الطلب</div>
                 </div>
                 <button type="submit" class="modal-submit-btn">
                     <span id="modalSubmitLabel">تأكيد الطلب وإرسال عبر الواتساب</span>
                 </button>
             </form>
+        </div>
+    </div>
+
+    <!-- ORDER CONFIRMATION MODAL WITH CODED SVG ARTWORK -->
+    <div class="order-confirm-overlay" id="orderConfirmModal" onclick="handleOrderConfirmOverlayClick(event)">
+        <div class="order-confirm-card">
+            <svg class="order-confirm-svg" viewBox="0 0 600 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="تم تأكيد طلبك بنجاح">
+                <defs>
+                    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#f8fafc"/>
+                        <stop offset="100%" stop-color="#ecfdf5"/>
+                    </linearGradient>
+                    <linearGradient id="checkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#22c55e"/>
+                        <stop offset="100%" stop-color="#15803d"/>
+                    </linearGradient>
+                </defs>
+                <rect width="600" height="420" rx="28" fill="url(#bgGrad)"/>
+                <g transform="translate(300, 128)">
+                    <circle cx="0" cy="0" r="96" fill="#22c55e" opacity="0.14"/>
+                    <circle cx="0" cy="0" r="76" fill="url(#checkGrad)"/>
+                    <path d="M-32 4 L-9 29 L36 -25" fill="none" stroke="#ffffff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="52" cy="46" r="24" fill="#ffffff" stroke="#16a34a" stroke-width="4"/>
+                    <path d="M40 47 L49 56 L65 37" fill="none" stroke="#16a34a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+                <text x="300" y="276" text-anchor="middle" font-family="Tajawal, Arial, sans-serif" font-size="38" font-weight="900" fill="#16a34a">
+                    تم تأكيد طلبك بنجاح!
+                </text>
+                <text x="300" y="322" text-anchor="middle" font-family="Tajawal, Arial, sans-serif" font-size="22" font-weight="700" fill="#1f2937">
+                    سنتواصل معك قريباً
+                </text>
+                <text x="300" y="366" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#16a34a">
+                    Merci pour votre confiance
+                </text>
+            </svg>
+            <div class="order-confirm-id" id="confirmOrderBadge">رقم الطلب: #WA-000000</div>
+            <p style="margin:0 0 8px;font-size:0.9rem;color:#374151;" id="confirmOrderSummaryText">
+                تم تسجيل الطلب في لوحة الحسابات (الكيس).
+            </p>
+            <div class="order-confirm-actions">
+                <a id="confirmWhatsappLink" href="https://wa.me/212695495679" target="_blank" rel="noopener noreferrer" class="order-confirm-wa-btn">
+                    إرسال الطلب عبر الواتساب الآن
+                </a>
+                <button type="button" class="order-confirm-close-btn" onclick="closeOrderConfirmModal()">
+                    إغلاق والعودة للموقع
+                </button>
+            </div>
         </div>
     </div>
 
@@ -998,13 +725,12 @@
                 <div class="pos-stat"><span>عدد الطلبات</span><strong id="posOrderCount">0</strong></div>
             </div>
 
-            <!-- إضافة عملية / طلب سريع في الكيس -->
             <div class="pos-pro-panel">
                 <strong>➕ إضافة طلب / عملية مباشرة إلى الكيس</strong>
                 <form id="posQuickAddForm" onsubmit="addManualPosOrder(event)">
                     <div class="pos-pro-grid">
                         <input type="text" id="posClientInput" class="pos-pro-input" placeholder="اسم الكليان" required>
-                        <input type="text" id="posItemInput" class="pos-pro-input" placeholder="البياسة / الخدمة (مثال: جلابة، ريتوش)" required>
+                        <input type="text" id="posItemInput" class="pos-pro-input" placeholder="البياسة / الخدمة" required>
                         <input type="number" id="posTotalInput" class="pos-pro-input" min="0" step="0.01" placeholder="الثمن الإجمالي (د.م)" required>
                         <input type="number" id="posDepositInput" class="pos-pro-input" min="0" step="0.01" placeholder="التسبيق المؤدى (د.م)" value="0">
                         <select id="posStatusInput" class="pos-pro-select">
@@ -1019,7 +745,6 @@
                 </form>
             </div>
 
-            <!-- بحث وفلترة وتصدير -->
             <div class="pos-toolbar">
                 <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
                     <input type="search" id="posSearchInput" class="pos-pro-input" style="width:210px;" placeholder="بحث بكليان أو بياسة..." oninput="renderPosOrders()">
@@ -1062,12 +787,12 @@
     <script>
         const POS_SECRET_CODE = '2027';
         const POS_STORAGE_KEY = 'maitre_mohamed_pos_orders_v1';
+        const WHATSAPP_NUMBER = '212695495679';
         let logoTapCount = 0;
         let logoTapTimer = null;
         let currentGalleryCategory = 'all';
         let posOrdersCache = [];
 
-        /* ---------------- البحث الفوري + الفلترة في المعرض ---------------- */
         function normalizeSearchText(str) {
             return (str || '')
                 .toLowerCase()
@@ -1087,10 +812,7 @@
 
         function clearGallerySearch() {
             const input = document.getElementById('gallerySearchInput');
-            if (input) {
-                input.value = '';
-                input.focus();
-            }
+            if (input) { input.value = ''; input.focus(); }
             applyGalleryFilters();
         }
 
@@ -1107,161 +829,74 @@
 
             const cards = Array.from(grid.querySelectorAll('.img-card'));
             let visibleCount = 0;
-
             cards.forEach(card => {
                 const cat = card.dataset.category || '';
                 const nameEl = card.querySelector('.product-name');
                 const imgEl = card.querySelector('img');
-                const searchable = normalizeSearchText(
-                    `${nameEl ? nameEl.textContent : ''} ${imgEl ? imgEl.alt : ''} ${cat}`
-                );
-
-                const matchesCat = currentGalleryCategory === 'all' || cat === currentGalleryCategory;
-                const matchesQuery = !query || query.split(' ').every(term => searchable.includes(term));
-
-                const show = matchesCat && matchesQuery;
+                const searchable = normalizeSearchText(`${nameEl?.textContent || ''} ${imgEl?.alt || ''} ${cat}`);
+                const show = (currentGalleryCategory === 'all' || cat === currentGalleryCategory) &&
+                    (!query || query.split(' ').every(term => searchable.includes(term)));
                 card.style.display = show ? '' : 'none';
                 if (show) visibleCount += 1;
             });
 
-            const existingEmpty = grid.querySelector('.gallery-empty-state');
-            if (existingEmpty) existingEmpty.remove();
-
-            if (visibleCount === 0) {
-                const empty = document.createElement('div');
-                empty.className = 'gallery-empty-state';
-                empty.innerHTML = `
-                    <p style="margin:0 0 12px;font-weight:700;">ما لقيناش بياسة مطابقة لـ "${escapeHtml(rawQuery)}"</p>
-                    <a class="wa-order-btn" style="display:inline-block;max-width:280px;" href="https://wa.me/212695495679?text=${encodeURIComponent('مرحبا، أبحث عن تفصيل خاص: ' + rawQuery)}">اطلبها تفصيل عبر الواتساب</a>
-                `;
-                grid.appendChild(empty);
-            }
-
-            if (meta) {
-                meta.textContent = query
-                    ? `النتائج الظاهرة: ${visibleCount} بياسة`
-                    : `إجمالي المعروض: ${visibleCount} بياسة`;
-            }
+            if (meta) meta.textContent = query ? `النتائج الظاهرة: ${visibleCount} بياسة` : `إجمالي المعروض: ${visibleCount} بياسة`;
         }
 
-        // ربط زر الفلتر القديم إلا استدعاه script.js
-        window.filterGallery = function(category, btnEl) {
-            setGalleryCategory(category, btnEl);
-        };
-
-        /* ---------------- بوابة الكيس السرية ---------------- */
         (function initSecretLogoTrigger() {
             const logoEl = document.getElementById('secretLogoTrigger');
             if (!logoEl) return;
             logoEl.addEventListener('click', (e) => {
-                e.preventDefault();
-                e.stopPropagation();
+                e.preventDefault(); e.stopPropagation();
                 logoTapCount += 1;
                 clearTimeout(logoTapTimer);
-                if (logoTapCount >= 3) {
-                    logoTapCount = 0;
-                    openPosGate();
-                    return;
-                }
-                logoTapTimer = setTimeout(() => {
-                    logoTapCount = 0;
-                }, 1200);
+                if (logoTapCount >= 3) { logoTapCount = 0; openPosGate(); return; }
+                logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1200);
             });
         })();
 
         function openPosGate() {
             const overlay = document.getElementById('posGateOverlay');
             const input = document.getElementById('posAccessCodeInput');
-            const err = document.getElementById('posGateError');
             if (!overlay) return;
-            if (err) err.textContent = '';
-            if (input) input.value = '';
+            document.getElementById('posGateError').textContent = '';
+            input.value = '';
             overlay.classList.add('active');
-            setTimeout(() => input && input.focus(), 60);
+            setTimeout(() => input.focus(), 60);
         }
-
-        function closePosGate() {
-            const overlay = document.getElementById('posGateOverlay');
-            if (overlay) overlay.classList.remove('active');
-        }
-
-        function handlePosGateOverlayClick(e) {
-            if (e.target && e.target.id === 'posGateOverlay') closePosGate();
-        }
+        function closePosGate() { document.getElementById('posGateOverlay')?.classList.remove('active'); }
+        function handlePosGateOverlayClick(e) { if (e.target?.id === 'posGateOverlay') closePosGate(); }
 
         function submitPosGate(e) {
             e.preventDefault();
             const input = document.getElementById('posAccessCodeInput');
-            const err = document.getElementById('posGateError');
-            const card = document.getElementById('posGateCard3d');
-            const code = (input ? input.value : '').trim();
-
-            if (code === POS_SECRET_CODE) {
+            if (input.value.trim() === POS_SECRET_CODE) {
                 closePosGate();
                 const dash = document.getElementById('posDashboard');
-                if (dash) {
-                    dash.classList.add('active');
-                    dash.setAttribute('aria-hidden', 'false');
-                }
+                dash.classList.add('active');
+                dash.setAttribute('aria-hidden', 'false');
                 loadPosOrders();
             } else {
-                if (err) err.textContent = 'الكود غير صحيح';
-                if (card) {
-                    card.classList.remove('pos-gate-shake');
-                    void card.offsetWidth;
-                    card.classList.add('pos-gate-shake');
-                }
-                if (input) {
-                    input.value = '';
-                    input.focus();
-                }
+                document.getElementById('posGateError').textContent = 'الكود غير صحيح';
+                const card = document.getElementById('posGateCard3d');
+                card.classList.remove('pos-gate-shake'); void card.offsetWidth; card.classList.add('pos-gate-shake');
+                input.value = ''; input.focus();
             }
         }
 
-        (function init3dGateTilt() {
-            const overlay = document.getElementById('posGateOverlay');
-            const card = document.getElementById('posGateCard3d');
-            if (!overlay || !card) return;
-            overlay.addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const x = (e.clientX - rect.left) / rect.width - 0.5;
-                const y = (e.clientY - rect.top) / rect.height - 0.5;
-                card.style.transform = `rotateY(${x * 16}deg) rotateX(${-y * 16}deg)`;
-            });
-            overlay.addEventListener('mouseleave', () => {
-                card.style.transform = 'rotateY(0deg) rotateX(0deg)';
-            });
-        })();
-
-        /* ---------------- الكيس المتقدم (POS) ---------------- */
         function escapeHtml(str) {
-            return String(str || '').replace(/[&<>"']/g, m => ({
-                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-            }[m]));
+            return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
         }
-
         function readLocalPosOrders() {
-            try {
-                const raw = localStorage.getItem(POS_STORAGE_KEY);
-                const parsed = JSON.parse(raw || '[]');
-                return Array.isArray(parsed) ? parsed : [];
-            } catch (_) {
-                return [];
-            }
+            try { const p = JSON.parse(localStorage.getItem(POS_STORAGE_KEY) || '[]'); return Array.isArray(p) ? p : []; } catch (_) { return []; }
         }
-
         function saveLocalPosOrders(list) {
-            try {
-                localStorage.setItem(POS_STORAGE_KEY, JSON.stringify(list));
-            } catch (_) {}
+            try { localStorage.setItem(POS_STORAGE_KEY, JSON.stringify(list)); } catch (_) {}
         }
 
         async function loadPosOrders() {
             const feedback = document.getElementById('posFeedback');
-            const localOrders = readLocalPosOrders();
-            posOrdersCache = [...localOrders];
-
-            // محاولة جلب طلبات من السيرفر إن وجد API، ودمجها بدون تكرار
+            posOrdersCache = [...readLocalPosOrders()];
             try {
                 const res = await fetch('/api/orders', { cache: 'no-store' });
                 if (res.ok) {
@@ -1274,160 +909,76 @@
                             ids.add(key);
                             posOrdersCache.push({
                                 id: key,
-                                clientName: item.clientName || item.client || 'عميل',
+                                clientName: item.clientName || 'عميل',
                                 phone: item.phone || '',
-                                productName: item.productName || item.product || 'طلب تفصيل',
+                                productName: item.productName || 'طلب تفصيل',
                                 delivery: item.delivery || 'الورشة',
-                                paymentMethod: item.paymentMethod || 'نقدي / تسبيق',
-                                total: Number(item.total || item.estimatedTotal || 0),
-                                deposit: Number(item.deposit || item.depositAmount || 0),
+                                paymentMethod: item.paymentMethod || 'كيس',
+                                total: Number(item.total || 0),
+                                deposit: Number(item.deposit || 0),
                                 status: item.status || 'pending',
                                 createdAt: item.createdAt || new Date().toISOString()
                             });
                         }
                     });
                     if (feedback) feedback.textContent = 'تمت المزامنة مع السيرفر + التخزين المحلي';
-                } else if (feedback) {
-                    feedback.textContent = 'يعمل بوضع التخزين المحلي (Local POS)';
-                }
+                } else if (feedback) feedback.textContent = 'يعمل بوضع التخزين المحلي (Local POS)';
             } catch (_) {
                 if (feedback) feedback.textContent = 'يعمل بوضع التخزين المحلي (Local POS)';
             }
-
-            const updated = document.getElementById('posLastUpdated');
-            if (updated) {
-                updated.textContent = 'آخر تحديث: ' + new Date().toLocaleTimeString('ar-MA', { hour: '2-digit', minute: '2-digit' });
-            }
+            document.getElementById('posLastUpdated').textContent = 'آخر تحديث: ' + new Date().toLocaleTimeString('ar-MA', { hour: '2-digit', minute: '2-digit' });
             renderPosOrders();
         }
 
         function addManualPosOrder(e) {
             e.preventDefault();
-            const clientName = document.getElementById('posClientInput').value.trim();
-            const productName = document.getElementById('posItemInput').value.trim();
-            const total = Math.max(0, Number(document.getElementById('posTotalInput').value || 0));
-            const deposit = Math.max(0, Number(document.getElementById('posDepositInput').value || 0));
-            const status = document.getElementById('posStatusInput').value || 'pending';
-
-            if (!clientName || !productName) return;
-
             const order = {
                 id: 'POS-' + Date.now().toString().slice(-6),
-                clientName,
+                clientName: document.getElementById('posClientInput').value.trim(),
                 phone: '',
-                productName,
+                productName: document.getElementById('posItemInput').value.trim(),
                 delivery: 'الورشة',
-                paymentMethod: deposit > 0 ? 'تسبيق / كيس' : 'عند الاستلام',
-                total,
-                deposit,
-                status,
+                paymentMethod: 'كيس',
+                total: Math.max(0, Number(document.getElementById('posTotalInput').value || 0)),
+                deposit: Math.max(0, Number(document.getElementById('posDepositInput').value || 0)),
+                status: document.getElementById('posStatusInput').value || 'pending',
                 createdAt: new Date().toISOString()
             };
-
-            const localOrders = readLocalPosOrders();
-            localOrders.unshift(order);
-            saveLocalPosOrders(localOrders);
-
+            const list = readLocalPosOrders(); list.unshift(order); saveLocalPosOrders(list);
             document.getElementById('posQuickAddForm').reset();
             document.getElementById('posDepositInput').value = '0';
             loadPosOrders();
         }
 
-        function updatePosOrderStatus(orderId, newStatus) {
-            const localOrders = readLocalPosOrders().map(o =>
-                String(o.id) === String(orderId) ? { ...o, status: newStatus } : o
-            );
-            saveLocalPosOrders(localOrders);
+        function markPosOrderPaid(id) {
+            saveLocalPosOrders(readLocalPosOrders().map(o => String(o.id) === String(id) ? { ...o, deposit: Number(o.total || 0), status: 'done' } : o));
             loadPosOrders();
         }
-
-        function markPosOrderPaid(orderId) {
-            const localOrders = readLocalPosOrders().map(o => {
-                if (String(o.id) !== String(orderId)) return o;
-                const total = Number(o.total || 0);
-                return { ...o, deposit: total, status: 'done' };
-            });
-            saveLocalPosOrders(localOrders);
+        function deletePosOrder(id) {
+            saveLocalPosOrders(readLocalPosOrders().filter(o => String(o.id) !== String(id)));
             loadPosOrders();
         }
-
-        function deletePosOrder(orderId) {
-            const localOrders = readLocalPosOrders().filter(o => String(o.id) !== String(orderId));
-            saveLocalPosOrders(localOrders);
-            loadPosOrders();
-        }
-
-        function clearLocalPosOrders() {
-            localStorage.removeItem(POS_STORAGE_KEY);
-            loadPosOrders();
-        }
-
-        function printPosReceipt(orderId) {
-            const order = posOrdersCache.find(o => String(o.id) === String(orderId));
-            if (!order) return;
-            const total = Number(order.total || 0);
-            const deposit = Number(order.deposit || 0);
-            const remaining = Math.max(0, total - deposit);
-
-            const w = window.open('', '_blank', 'width=380,height=560');
-            if (!w) return;
-            w.document.write(`
-                <html dir="rtl" lang="ar"><head><title>وصل ${escapeHtml(order.id)}</title>
-                <style>body{font-family:'Tajawal',sans-serif;padding:20px;color:#111;}h2{margin:0 0 6px;}hr{border:none;border-top:1px dashed #666;margin:12px 0;}</style>
-                </head><body>
-                <h2>Maître Mohamed</h2>
-                <div>Couture et Retouche · طنجة</div>
-                <hr>
-                <div><strong>رقم الوصل:</strong> ${escapeHtml(order.id)}</div>
-                <div><strong>العميل:</strong> ${escapeHtml(order.clientName)}</div>
-                <div><strong>البياسة:</strong> ${escapeHtml(order.productName)}</div>
-                <div><strong>التاريخ:</strong> ${new Date(order.createdAt).toLocaleString('ar-MA')}</div>
-                <hr>
-                <div><strong>الإجمالي:</strong> ${total.toFixed(2)} د.م</div>
-                <div><strong>التسبيق / المؤدى:</strong> ${deposit.toFixed(2)} د.م</div>
-                <div><strong>الباقي:</strong> ${remaining.toFixed(2)} د.م</div>
-                <hr>
-                <div style="text-align:center;font-size:13px;">شكراً لثقتكم</div>
-                <script>window.print();<\/script>
-                </body></html>
-            `);
-            w.document.close();
-        }
+        function clearLocalPosOrders() { localStorage.removeItem(POS_STORAGE_KEY); loadPosOrders(); }
 
         function exportPosCsv() {
-            const headers = ['ID', 'Client', 'Product', 'Total', 'Deposit', 'Remaining', 'Status', 'Date'];
-            const rows = posOrdersCache.map(o => {
-                const total = Number(o.total || 0);
-                const deposit = Number(o.deposit || 0);
-                const rem = Math.max(0, total - deposit);
-                return [o.id, o.clientName, o.productName, total, deposit, rem, o.status, o.createdAt]
-                    .map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',');
-            });
-            const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
-            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const rows = posOrdersCache.map(o => [o.id, o.clientName, o.productName, o.total, o.deposit, Math.max(0, (o.total || 0) - (o.deposit || 0)), o.status, o.createdAt]
+                .map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
+            const blob = new Blob(['\uFEFFID,Client,Product,Total,Deposit,Remaining,Status,Date\n' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `pos-orders-${new Date().toISOString().slice(0, 10)}.csv`;
-            a.click();
-            URL.revokeObjectURL(url);
+            const a = document.createElement('a'); a.href = url; a.download = 'pos-orders.csv'; a.click(); URL.revokeObjectURL(url);
         }
 
         function renderPosOrders() {
             const q = normalizeSearchText(document.getElementById('posSearchInput')?.value || '');
             const statusFilter = document.getElementById('posStatusFilter')?.value || 'all';
             const tbody = document.getElementById('posOrdersBody');
-
             const now = new Date();
             const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
             const startOfWeek = startOfDay - 6 * 86400000;
-
             let todayRev = 0, weekRev = 0, pendingDeposits = 0, remainingDue = 0;
 
             posOrdersCache.forEach(o => {
-                const total = Number(o.total || 0);
-                const deposit = Number(o.deposit || 0);
-                const ts = new Date(o.createdAt || Date.now()).getTime();
+                const total = Number(o.total || 0), deposit = Number(o.deposit || 0), ts = new Date(o.createdAt || Date.now()).getTime();
                 if (ts >= startOfDay) todayRev += deposit;
                 if (ts >= startOfWeek) weekRev += deposit;
                 if (o.status !== 'done') pendingDeposits += deposit;
@@ -1440,79 +991,124 @@
             document.getElementById('posRemainingDue').textContent = `${remainingDue.toFixed(0)} د.م`;
             document.getElementById('posOrderCount').textContent = String(posOrdersCache.length);
 
-            const filtered = posOrdersCache.filter(o => {
-                const matchStatus = statusFilter === 'all' || o.status === statusFilter;
-                const hay = normalizeSearchText(`${o.id} ${o.clientName} ${o.productName} ${o.phone}`);
-                const matchQ = !q || q.split(' ').every(t => hay.includes(t));
-                return matchStatus && matchQ;
-            });
+            const filtered = posOrdersCache.filter(o => (statusFilter === 'all' || o.status === statusFilter) &&
+                (!q || q.split(' ').every(t => normalizeSearchText(`${o.id} ${o.clientName} ${o.productName}`).includes(t))));
 
-            if (!tbody) return;
-            if (!filtered.length) {
-                tbody.innerHTML = '<tr><td colspan="5" class="pos-empty">لا توجد طلبات مطابقة</td></tr>';
-                return;
-            }
-
+            if (!filtered.length) { tbody.innerHTML = '<tr><td colspan="5" class="pos-empty">لا توجد طلبات مطابقة</td></tr>'; return; }
             tbody.innerHTML = filtered.map(o => {
-                const total = Number(o.total || 0);
-                const deposit = Number(o.deposit || 0);
-                const rem = Math.max(0, total - deposit);
-                const badgeClass = o.status === 'done'
-                    ? 'pos-status-done'
-                    : (o.status === 'progress' ? 'pos-status-progress' : 'pos-status-pending');
-                const badgeText = o.status === 'done'
-                    ? 'مكتمل'
-                    : (o.status === 'progress' ? 'قيد الخياطة' : 'قيد الانتظار');
-
-                return `
-                    <tr>
-                        <td><strong>${escapeHtml(o.clientName)}</strong><br><small>${escapeHtml(o.productName)}</small></td>
-                        <td><small>${escapeHtml(o.id)}</small><br><small>${escapeHtml(o.delivery || 'الورشة')}</small></td>
-                        <td><small>${escapeHtml(o.paymentMethod || 'كيس')}</small></td>
-                        <td>
-                            <strong>${total.toFixed(0)} د.م</strong><br>
-                            <small>مؤدى: ${deposit.toFixed(0)} | باقي: ${rem.toFixed(0)}</small>
-                        </td>
-                        <td>
-                            <span class="pos-status-badge ${badgeClass}">${badgeText}</span>
-                            <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;">
-                                <select class="pos-pro-select" style="width:auto;padding:4px 6px;font-size:0.75rem;" onchange="updatePosOrderStatus('${escapeHtml(o.id)}', this.value)">
-                                    <option value="pending" ${o.status === 'pending' ? 'selected' : ''}>انتظار</option>
-                                    <option value="progress" ${o.status === 'progress' ? 'selected' : ''}>خياطة</option>
-                                    <option value="done" ${o.status === 'done' ? 'selected' : ''}>مكتمل</option>
-                                </select>
-                                <button type="button" class="pos-mini-btn" onclick="markPosOrderPaid('${escapeHtml(o.id)}')">✔ خالص</button>
-                                <button type="button" class="pos-mini-btn" onclick="printPosReceipt('${escapeHtml(o.id)}')">🖨 وصل</button>
-                                <button type="button" class="pos-mini-btn danger" onclick="deletePosOrder('${escapeHtml(o.id)}')">✕</button>
-                            </div>
-                        </td>
-                    </tr>
-                `;
+                const total = Number(o.total || 0), deposit = Number(o.deposit || 0), rem = Math.max(0, total - deposit);
+                const cls = o.status === 'done' ? 'pos-status-done' : (o.status === 'progress' ? 'pos-status-progress' : 'pos-status-pending');
+                const lbl = o.status === 'done' ? 'مكتمل' : (o.status === 'progress' ? 'قيد الخياطة' : 'قيد الانتظار');
+                return `<tr>
+                    <td><strong>${escapeHtml(o.clientName)}</strong><br><small>${escapeHtml(o.productName)}</small></td>
+                    <td><small>${escapeHtml(o.id)}</small><br><small>${escapeHtml(o.delivery || 'الورشة')}</small></td>
+                    <td><small>${escapeHtml(o.paymentMethod || 'كيس')}</small></td>
+                    <td><strong>${total.toFixed(0)} د.م</strong><br><small>مؤدى: ${deposit.toFixed(0)} | باقي: ${rem.toFixed(0)}</small></td>
+                    <td>
+                        <span class="pos-status-badge ${cls}">${lbl}</span>
+                        <div style="display:flex;gap:4px;margin-top:6px;flex-wrap:wrap;">
+                            <button type="button" class="pos-mini-btn" onclick="markPosOrderPaid('${escapeHtml(o.id)}')">✔ خالص</button>
+                            <button type="button" class="pos-mini-btn danger" onclick="deletePosOrder('${escapeHtml(o.id)}')">✕</button>
+                        </div>
+                    </td>
+                </tr>`;
             }).join('');
         }
 
         function selectUaColor(btn) {
             const card = document.getElementById('uaWinterSetCard');
-            const img = document.getElementById('uaWinterSetImg');
-            const waBtn = document.getElementById('uaWinterSetWaBtn');
-            if (!card || !img || !waBtn || !btn) return;
-
             card.querySelectorAll('.ua-color-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
-
-            const color = btn.dataset.color || 'أسود';
-            const src = btn.dataset.img || '/images/1798572383033.jpg';
-            const filter = btn.dataset.filter || 'none';
-
-            img.src = src;
-            img.style.filter = filter;
-
-            const text = `مرحبا، أريد الاستفسار عن هذا المنتج: طقم الشتاء الرياضي المتكامل (3 في 1) Under Armour - اللون: ${color}`;
-            waBtn.href = `https://wa.me/212695495679?text=${encodeURIComponent(text)}`;
+            document.getElementById('uaWinterSetImg').style.filter = btn.dataset.filter || 'none';
+            const text = `مرحبا، أريد الاستفسار عن هذا المنتج: طقم الشتاء الرياضي المتكامل (3 في 1) Under Armour - اللون: ${btn.dataset.color}`;
+            document.getElementById('uaWinterSetWaBtn').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
         }
+
+        function openOrderConfirmModal(order, waUrl) {
+            document.getElementById('confirmOrderBadge').textContent = `رقم الطلب: #${order.id}`;
+            document.getElementById('confirmOrderSummaryText').textContent =
+                `الزبون: ${order.clientName} — البياسة: ${order.productName}. تم تسجيل الطلب في لوحة الكيس.`;
+            document.getElementById('confirmWhatsappLink').href = waUrl;
+            document.getElementById('orderConfirmModal').classList.add('active');
+        }
+        function closeOrderConfirmModal() { document.getElementById('orderConfirmModal')?.classList.remove('active'); }
+        function handleOrderConfirmOverlayClick(e) { if (e.target?.id === 'orderConfirmModal') closeOrderConfirmModal(); }
+
+        (function fixOrderSubmitButton() {
+            const form = document.getElementById('orderForm');
+            if (!form) return;
+
+            form.addEventListener('submit', async function (e) {
+                e.preventDefault();
+                e.stopImmediatePropagation();
+
+                const name = (document.getElementById('clientName')?.value || '').trim();
+                const phone = (document.getElementById('clientPhone')?.value || '').trim();
+                const delivery = (document.getElementById('deliveryOption')?.value || '').trim();
+                const address = (document.getElementById('clientAddress')?.value || '').trim();
+                const measurements = (document.getElementById('measurements')?.value || '').trim();
+                const total = Math.max(0, Number(document.getElementById('estimatedTotal')?.value || 0));
+                const deposit = Math.max(0, Number(document.getElementById('depositAmount')?.value || 0));
+                const agreed = !!document.getElementById('advanceAgreement')?.checked;
+                const payment = document.querySelector('input[name="paymentMethod"]:checked')?.value || 'التسبيق عند التواصل';
+                const productName = (document.getElementById('modalProductName')?.textContent || document.getElementById('summaryProductName')?.textContent || 'طلب تفصيل خاص').trim();
+
+                if (!name || !phone || !delivery || !agreed) {
+                    alert('عفاك عمر الاسم، رقم الهاتف، نوع التوصيل، ووافق على شرط التسبيق.');
+                    return;
+                }
+
+                const order = {
+                    id: 'WA-' + Date.now().toString().slice(-6),
+                    clientName: name,
+                    phone,
+                    productName,
+                    delivery: address ? `${delivery} (${address})` : delivery,
+                    paymentMethod: payment,
+                    total,
+                    deposit,
+                    status: 'pending',
+                    createdAt: new Date().toISOString()
+                };
+
+                const list = readLocalPosOrders();
+                list.unshift(order);
+                saveLocalPosOrders(list);
+
+                try {
+                    await fetch('/api/orders', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(order)
+                    });
+                } catch (_) {}
+
+                const msgLines = [
+                    `مرحبا المعلم محمد، تأكيد الطلب #${order.id}:`,
+                    `• المنتج: ${productName}`,
+                    `• الاسم: ${name}`,
+                    `• الهاتف: ${phone}`,
+                    `• التوصيل: ${delivery}${address ? ' - ' + address : ''}`,
+                    `• طريقة الدفع: ${payment}`,
+                    total > 0 ? `• السعر المتوقع: ${total} د.م` : '',
+                    deposit > 0 ? `• التسبيق: ${deposit} د.م` : '',
+                    measurements ? `• المقاسات/الملاحظات: ${measurements}` : ''
+                ].filter(Boolean);
+                const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msgLines.join('\n'))}`;
+
+                if (typeof closeOrderModal === 'function') closeOrderModal();
+                openOrderConfirmModal(order, waUrl);
+
+                const popup = window.open(waUrl, '_blank', 'noopener,noreferrer');
+                if (!popup) {
+                    document.getElementById('confirmWhatsappLink').setAttribute('href', waUrl);
+                }
+            }, true);
+        })();
 
         document.addEventListener('DOMContentLoaded', () => {
             applyGalleryFilters();
+            if (window.AOS) AOS.init({ once: true });
         });
     </script>
 </body>
