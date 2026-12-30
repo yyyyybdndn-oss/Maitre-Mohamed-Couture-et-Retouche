@@ -243,10 +243,6 @@
             outline: none;
             transform: translateZ(16px);
         }
-        .pos-gate-input:focus {
-            border-color: #f5da8a;
-            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
-        }
         .pos-gate-btn {
             width: 100%;
             margin-top: 14px;
@@ -403,6 +399,104 @@
             font-weight: 700;
             cursor: pointer;
         }
+
+        /* قسم آراء وتقييمات الزبناء */
+        .reviews-section {
+            padding: 60px 20px;
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+        .reviews-summary-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 16px 20px;
+            border-radius: 18px;
+            background: rgba(20, 20, 28, 0.88);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            margin-bottom: 22px;
+        }
+        .reviews-score-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .reviews-score-num {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #f3d27a;
+        }
+        .reviews-filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .reviews-filter-btn {
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            background: rgba(255, 255, 255, 0.05);
+            color: #e5e7eb;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .reviews-filter-btn.active {
+            background: linear-gradient(135deg, #d4af37, #f3d27a);
+            color: #111;
+            border-color: transparent;
+        }
+        .reviews-form-card {
+            max-width: 680px;
+            margin: 0 auto 28px;
+            padding: 20px;
+            border-radius: 18px;
+            background: rgba(20, 20, 28, 0.88);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            display: grid;
+            gap: 12px;
+        }
+        .reviews-form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 10px;
+        }
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 16px;
+        }
+        .review-card {
+            padding: 18px;
+            border-radius: 16px;
+            background: rgba(20, 20, 28, 0.86);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .review-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .review-stars {
+            color: #f3d27a;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+        .review-tag {
+            font-size: 0.75rem;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(212, 175, 55, 0.16);
+            color: #f5da8a;
+            font-weight: 700;
+        }
     </style>
 </head>
 <body>
@@ -414,6 +508,7 @@
         <div class="nav-links">
             <a href="#gallery" data-i18n="nav-gallery">أعمالنا</a>
             <a href="#services" data-i18n="nav-services">خدماتنا</a>
+            <a href="#reviews">آراء الزبناء</a>
             <a href="#contact" data-i18n="nav-contact">تواصل معنا</a>
         </div>
         <div class="nav-right">
@@ -530,6 +625,55 @@
                 <a id="uaWinterSetWaBtn" href="https://wa.me/212695495679?text=مرحبا، أريد الاستفسار عن هذا المنتج: طقم الشتاء الرياضي المتكامل (3 في 1) Under Armour - اللون: أسود" class="wa-order-btn" data-i18n="wa-order">طلب عبر الواتساب</a>
             </div>
         </div>
+    </section>
+
+    <!-- قسم آراء وتقييمات الزبناء -->
+    <section id="reviews" class="reviews-section">
+        <h2 class="section-title" data-aos="fade-up">آراء وتقييمات الزبناء</h2>
+
+        <div class="reviews-summary-bar" data-aos="fade-up">
+            <div class="reviews-score-box">
+                <div class="reviews-score-num" id="reviewsAvgScore">0.0</div>
+                <div>
+                    <div style="color:#f3d27a;font-weight:900;">★★★★★</div>
+                    <small style="color:#b7b7c6;" id="reviewsCountText">0 تقييم منشور</small>
+                </div>
+            </div>
+            <div class="reviews-filter-pills">
+                <button type="button" class="reviews-filter-btn active" onclick="setReviewFilter('all', this)">الكل</button>
+                <button type="button" class="reviews-filter-btn" onclick="setReviewFilter('خياطة تقليدية', this)">تقليدية</button>
+                <button type="button" class="reviews-filter-btn" onclick="setReviewFilter('ملابس عصرية / معاطف', this)">عصرية</button>
+                <button type="button" class="reviews-filter-btn" onclick="setReviewFilter('ريتوش وتعديل', this)">ريتوش</button>
+            </div>
+        </div>
+
+        <form id="reviewForm" class="reviews-form-card" onsubmit="submitClientReview(event)">
+            <strong style="color:#f3d27a;">✍️ شارك تجربتك مع الورشة (يظهر مباشرة في الموقع)</strong>
+            <div class="reviews-form-grid">
+                <input type="text" id="revName" class="pos-pro-input" placeholder="الاسم (مثال: ياسين / سلمى)" required>
+                <input type="text" id="revCity" class="pos-pro-input" placeholder="الحي أو المدينة (مثال: مسنانة، طنجة)">
+                <select id="revService" class="pos-pro-select">
+                    <option value="خياطة تقليدية">خياطة تقليدية</option>
+                    <option value="ملابس عصرية / معاطف">ملابس عصرية / معاطف</option>
+                    <option value="ريتوش وتعديل">ريتوش وتعديل</option>
+                </select>
+                <select id="revRating" class="pos-pro-select">
+                    <option value="5">★★★★★ (5/5)</option>
+                    <option value="4">★★★★☆ (4/5)</option>
+                    <option value="3">★★★☆☆ (3/5)</option>
+                </select>
+            </div>
+            <textarea id="revText" rows="3" class="pos-pro-input" placeholder="اكتب رأيك في المقاسات، الخياطة، أو سرعة التسليم..." required></textarea>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+                <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.86rem;color:#d1d5db;cursor:pointer;">
+                    <input type="checkbox" id="revSendWaCopy">
+                    إرسال نسخة للواتساب أيضاً
+                </label>
+                <button type="submit" class="wa-order-btn" style="border:none;cursor:pointer;max-width:260px;">نشر التقييم الآن</button>
+            </div>
+        </form>
+
+        <div class="reviews-grid" id="reviewsList"></div>
     </section>
 
     <section class="map-section">
@@ -774,6 +918,12 @@
                     </tbody>
                 </table>
             </div>
+
+            <!-- إدارة التقييمات داخل الكيس -->
+            <div class="pos-pro-panel">
+                <strong>⭐ إدارة تقييمات الزبناء المنشورة</strong>
+                <div id="posReviewsManager" style="margin-top:10px;display:grid;gap:8px;"></div>
+            </div>
         </section>
     </div>
 
@@ -787,10 +937,12 @@
     <script>
         const POS_SECRET_CODE = '2027';
         const POS_STORAGE_KEY = 'maitre_mohamed_pos_orders_v1';
+        const REVIEWS_STORAGE_KEY = 'maitre_mohamed_reviews_v1';
         const WHATSAPP_NUMBER = '212695495679';
         let logoTapCount = 0;
         let logoTapTimer = null;
         let currentGalleryCategory = 'all';
+        let currentReviewFilter = 'all';
         let posOrdersCache = [];
 
         function normalizeSearchText(str) {
@@ -876,6 +1028,7 @@
                 dash.classList.add('active');
                 dash.setAttribute('aria-hidden', 'false');
                 loadPosOrders();
+                renderPosReviewsManager();
             } else {
                 document.getElementById('posGateError').textContent = 'الكود غير صحيح';
                 const card = document.getElementById('posGateCard3d');
@@ -894,6 +1047,96 @@
             try { localStorage.setItem(POS_STORAGE_KEY, JSON.stringify(list)); } catch (_) {}
         }
 
+        /* ---------------- التقييمات الحية للزبناء ---------------- */
+        function readReviews() {
+            try { const p = JSON.parse(localStorage.getItem(REVIEWS_STORAGE_KEY) || '[]'); return Array.isArray(p) ? p : []; } catch (_) { return []; }
+        }
+        function saveReviews(list) {
+            try { localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(list)); } catch (_) {}
+        }
+        function setReviewFilter(filter, btnEl) {
+            currentReviewFilter = filter || 'all';
+            document.querySelectorAll('.reviews-filter-btn').forEach(b => b.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+            renderReviews();
+        }
+        function submitClientReview(e) {
+            e.preventDefault();
+            const name = document.getElementById('revName').value.trim();
+            const city = document.getElementById('revCity').value.trim() || 'طنجة';
+            const service = document.getElementById('revService').value;
+            const rating = Number(document.getElementById('revRating').value || 5);
+            const text = document.getElementById('revText').value.trim();
+            const sendWa = !!document.getElementById('revSendWaCopy').checked;
+            if (!name || !text) return;
+
+            const item = {
+                id: 'REV-' + Date.now().toString().slice(-6),
+                name, city, service, rating, text,
+                date: new Date().toLocaleDateString('ar-MA')
+            };
+            const list = readReviews();
+            list.unshift(item);
+            saveReviews(list);
+
+            document.getElementById('reviewForm').reset();
+            renderReviews();
+            renderPosReviewsManager();
+
+            if (sendWa) {
+                const msg = `تقييم جديد من ${name} (${city}) - ${service} (${rating}/5):\n${text}`;
+                window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+            }
+        }
+        function deleteReview(id) {
+            saveReviews(readReviews().filter(r => String(r.id) !== String(id)));
+            renderReviews();
+            renderPosReviewsManager();
+        }
+        function renderReviews() {
+            const all = readReviews();
+            const listEl = document.getElementById('reviewsList');
+            const avgEl = document.getElementById('reviewsAvgScore');
+            const cntEl = document.getElementById('reviewsCountText');
+            if (!listEl) return;
+
+            const avg = all.length ? (all.reduce((s, r) => s + Number(r.rating || 5), 0) / all.length).toFixed(1) : '0.0';
+            if (avgEl) avgEl.textContent = avg;
+            if (cntEl) cntEl.textContent = `${all.length} تقييم منشور`;
+
+            const filtered = currentReviewFilter === 'all' ? all : all.filter(r => r.service === currentReviewFilter);
+            if (!filtered.length) {
+                listEl.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:#a6a6b8;padding:24px;border:1px dashed rgba(212,175,55,0.35);border-radius:14px;">لا توجد تقييمات في هذا القسم بعد — كن أول من يشارك رأيه.</div>';
+                return;
+            }
+            listEl.innerHTML = filtered.map(r => `
+                <article class="review-card">
+                    <div class="review-card-top">
+                        <span class="review-stars">${'★'.repeat(Number(r.rating || 5))}${'☆'.repeat(Math.max(0, 5 - Number(r.rating || 5)))}</span>
+                        <span class="review-tag">${escapeHtml(r.service)}</span>
+                    </div>
+                    <p style="margin:0;color:#f3f3f7;line-height:1.55;">${escapeHtml(r.text)}</p>
+                    <small style="color:#a6a6b8;margin-top:auto;">${escapeHtml(r.name)} · ${escapeHtml(r.city)} · ${escapeHtml(r.date)}</small>
+                </article>
+            `).join('');
+        }
+        function renderPosReviewsManager() {
+            const box = document.getElementById('posReviewsManager');
+            if (!box) return;
+            const list = readReviews();
+            if (!list.length) {
+                box.innerHTML = '<small style="color:#a6a6b8;">لا توجد تقييمات مسجلة حالياً.</small>';
+                return;
+            }
+            box.innerHTML = list.map(r => `
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,0.25);">
+                    <small><strong>${escapeHtml(r.name)}</strong> (${r.rating}/5) — ${escapeHtml(r.text)}</small>
+                    <button type="button" class="pos-mini-btn danger" onclick="deleteReview('${escapeHtml(r.id)}')">حذف</button>
+                </div>
+            `).join('');
+        }
+
+        /* ---------------- الكيس / POS ---------------- */
         async function loadPosOrders() {
             const feedback = document.getElementById('posFeedback');
             posOrdersCache = [...readLocalPosOrders()];
@@ -949,7 +1192,6 @@
             document.getElementById('posDepositInput').value = '0';
             loadPosOrders();
         }
-
         function markPosOrderPaid(id) {
             saveLocalPosOrders(readLocalPosOrders().map(o => String(o.id) === String(id) ? { ...o, deposit: Number(o.total || 0), status: 'done' } : o));
             loadPosOrders();
@@ -1108,6 +1350,8 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             applyGalleryFilters();
+            renderReviews();
+            renderPosReviewsManager();
             if (window.AOS) AOS.init({ once: true });
         });
     </script>
